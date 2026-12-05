@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Spark — Study With Us | A/L Recordings &amp; Tutes</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070b17;
+      --card-glass: rgba(15, 23, 42, 0.72);
+      --border-glass: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Animated Mind Spark Brand Title */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.35), 0 0 48px rgba(168, 85, 247, 0.2); }
+      50% { box-shadow: 0 0 34px rgba(56, 189, 248, 0.65), 0 0 70px rgba(250, 204, 21, 0.28); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mind-spark-title {
+      background: linear-gradient(90deg, #38bdf8, #facc15, #a855f7, #34d399, #38bdf8);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 5s ease infinite;
+      filter: drop-shadow(0 6px 24px rgba(56, 189, 248, 0.3));
+    }
+    .spark-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .spark-glow { animation: pulseGlow 3.2s ease-in-out infinite; }
+    .view-enter { animation: fadeSlideUp 0.32s ease-out both; }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--card-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+    }
+
+    /* Subject Class Buttons with Custom Art */
+    .subject-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .subject-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      filter: brightness(1.04);
+    }
+    .subject-btn:active {
+      transform: translateY(0px) scale(0.99);
+    }
+    .subject-btn .art-layer {
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: 0.28;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .subject-btn:hover .art-layer {
+      transform: translateY(-50%) scale(1.08) rotate(-4deg);
+      opacity: 0.42;
+    }
+
+    /* Subject Themes */
+    .theme-chemistry {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 48%, #f59e0b 100%);
+      color: #1e1300;
+      box-shadow: 0 10px 30px -8px rgba(234, 179, 8, 0.45);
+    }
+    .theme-physics {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #0284c7 100%);
+      color: #041e30;
+      box-shadow: 0 10px 30px -8px rgba(14, 165, 233, 0.45);
+    }
+    .theme-biology {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 52%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 30px -8px rgba(22, 163, 74, 0.45);
+    }
+    .theme-maths {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 52%, #172554 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 30px -8px rgba(30, 58, 138, 0.55);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400 selection:text-slate-950">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="navBrandBtn" type="button" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-amber-400 to-purple-500 flex items-center justify-center shadow-lg shadow-sky-500/20 group-hover:scale-105 transition">
+          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+          </svg>
+        </span>
+        <span class="font-extrabold tracking-tight text-lg text-white">Mind <span class="text-sky-400">Spark</span></span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="syncIndicator" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="syncLabel">Local Mode</span>
+        </span>
+        <button id="refreshCloudBtn" type="button" title="Refresh Latest Data" class="hidden p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+        <button id="topAdminBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400/60 text-slate-200 hover:text-sky-300 transition shadow-sm">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="topAdminBtnText">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="appRoot" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[calc(100vh-4rem)]"></main>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-700/80 view-enter">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div>
+            <h2 class="text-lg font-bold text-white">Admin Login</h2>
+            <p class="text-xs text-slate-400">Mind Spark Control Panel</p>
+          </div>
+        </div>
+        <button id="closeLoginModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label for="loginUsername" class="block text-xs font-semibold text-slate-300 mb-1.5">Username</label>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="Enter admin username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none text-sm text-white" />
+        </div>
+        <div id="loginErrorBox" class="hidden text-xs font-medium text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-lg px-3 py-2"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white shadow-lg shadow-sky-500/25 transition">
+          Sign In to Admin Panel
+        </button>
+      </form>
+      <p class="mt-4 text-[11px] text-center text-slate-400">
+        Default Login: <span class="text-slate-200 font-semibold">admin</span> / <span class="text-slate-200 font-semibold">mindspark2026</span> (Admin Panel එකෙන් වෙනස් කළ හැක)
+      </p>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-slate-700/80 view-enter">
+      <h3 class="text-base font-bold text-white mb-2">Delete Preset?</h3>
+      <p id="confirmModalMsg" class="text-sm text-slate-300 mb-5">Are you sure you want to remove this recording &amp; tute preset?</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION — Paste your Google Apps Script Web App URL here once deployed
+    // so EVERY student device automatically syncs live from your Google Sheet!
+    // =========================================================================
+    const DEFAULT_CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbxVJwdvAOSahWSMlOcJjVgA-JG_yRVgHRaiY0fZap95ijGM2f7uYXmM6qjZ9ckUboDYNg/exec";
+    const STORAGE_KEY = "mind_spark_edu_hub_v1";
+    const CLOUD_URL_KEY = "mind_spark_cloud_api_url";
+
+    // =========================================================================
+    // GROUNDED SRI LANKAN G.C.E. A/L SYLLABUS UNITS (NIE)
+    // =========================================================================
+    const SYLLABUS = {
+      chemistry: [
+        { id: "chem_01", num: "Unit 01", en: "Atomic Structure", si: "පරමාණුක ව්‍යුහය" },
+        { id: "chem_02", num: "Unit 02", en: "Structure and Bonding", si: "ව්‍යුහය හා බන්ධන" },
+        { id: "chem_03", num: "Unit 03", en: "Chemical Calculations", si: "රසායනික ගණනය කිරීම්" },
+        { id: "chem_04", num: "Unit 04", en: "Gaseous State of Matter", si: "පදාර්ථයේ වායු අවස්ථාව" },
+        { id: "chem_05", num: "Unit 05", en: "Energetics", si: "ශක්ති විද්‍යාව" },
+        { id: "chem_06", num: "Unit 06", en: "Chemistry of s, p and d Block Elements", si: "s, p, d ගොනු මූලද්‍රව්‍ය" },
+        { id: "chem_07", num: "Unit 07", en: "Basic Concepts of Organic Chemistry", si: "කාබනික රසායනයේ මූලික සංකල්ප" },
+        { id: "chem_08", num: "Unit 08", en: "Hydrocarbons and Halohydrocarbons", si: "හයිඩ්‍රොකාබන හා හේලොහයිඩ්‍රොකාබන" },
+        { id: "chem_09", num: "Unit 09", en: "Oxygen Containing Organic Compounds", si: "ඔක්සිජන් අඩංගු කාබනික සංයෝග" },
+        { id: "chem_10", num: "Unit 10", en: "Nitrogen Containing Organic Compounds", si: "නයිට්‍රජන් අඩංගු කාබනික සංයෝග" },
+        { id: "chem_11", num: "Unit 11", en: "Chemical Kinetics", si: "රසායනික චාලක විද්‍යාව" },
+        { id: "chem_12", num: "Unit 12", en: "Equilibrium", si: "සමතුලිතතාව" },
+        { id: "chem_13", num: "Unit 13", en: "Electrochemistry", si: "විද්‍යුත් රසායනය" },
+        { id: "chem_14", num: "Unit 14", en: "Industrial Chemistry & Environmental Pollution", si: "කර්මාන්ත රසායනය හා පරිසර දූෂණය" }
+      ],
+      physics: [
+        { id: "phy_01", num: "Unit 01", en: "Measurement", si: "මිනුම" },
+        { id: "phy_02", num: "Unit 02", en: "Mechanics", si: "යාන්ත්‍ර විද්‍යාව" },
+        { id: "phy_03", num: "Unit 03", en: "Oscillations and Waves", si: "දෝලන හා තරංග" },
+        { id: "phy_04", num: "Unit 04", en: "Thermal Physics", si: "තාප භෞතික විද්‍යාව" },
+        { id: "phy_05", num: "Unit 05", en: "Gravitational Field", si: "ගුරුත්වාකර්ෂණ ක්ෂේත්‍ර" },
+        { id: "phy_06", num: "Unit 06", en: "Electric Field", si: "විද්‍යුත් ක්ෂේත්‍ර" },
+        { id: "phy_07", num: "Unit 07", en: "Magnetic Field", si: "චුම්බක ක්ෂේත්‍ර" },
+        { id: "phy_08", num: "Unit 08", en: "Current Electricity", si: "ධාරා විද්‍යුතය" },
+        { id: "phy_09", num: "Unit 09", en: "Electronics", si: "ඉලෙක්ට්‍රොනික විද්‍යාව" },
+        { id: "phy_10", num: "Unit 10", en: "Mechanical Properties of Matter", si: "පදාර්ථයේ යාන්ත්‍රික ගුණ" },
+        { id: "phy_11", num: "Unit 11", en: "Matter and Radiation", si: "පදාර්ථය හා විකිරණය" }
+      ],
+      biology: [
+        { id: "bio_01", num: "Unit 01", en: "Introduction to Biology", si: "ජීව විද්‍යාව හැඳින්වීම" },
+        { id: "bio_02", num: "Unit 02", en: "Chemical and Cellular Basis of Life", si: "ජීවයේ රසායනික හා සෛලීය පදනම" },
+        { id: "bio_03", num: "Unit 03", en: "Evolution and Diversity of Organisms", si: "පරිණාමය හා ජීවීන්ගේ විවිධත්වය" },
+        { id: "bio_04", num: "Unit 04", en: "Plant Form and Function", si: "ශාක ආකාරය හා ක්‍රියාකාරිත්වය" },
+        { id: "bio_05", num: "Unit 05", en: "Animal Form and Function", si: "සත්ත්ව ආකාරය හා ක්‍රියාකාරිත්වය" },
+        { id: "bio_06", num: "Unit 06", en: "Genetics", si: "ප්‍රවේණිය" },
+        { id: "bio_07", num: "Unit 07", en: "Molecular Biology & Recombinant DNA Technology", si: "අණුක ජීව විද්‍යාව හා ප්‍රතිසංයෝජිත DNA තාක්ෂණය" },
+        { id: "bio_08", num: "Unit 08", en: "Environmental Biology", si: "පාරිසරික ජීව විද්‍යාව" },
+        { id: "bio_09", num: "Unit 09", en: "Microbiology", si: "ක්ෂුද්‍ර ජීව විද්‍යාව" },
+        { id: "bio_10", num: "Unit 10", en: "Applied Biology", si: "ව්‍යවහාරික ජීව විද්‍යාව" }
+      ],
+      maths: [
+        { id: "math_p01", num: "Pure 01", en: "Real Numbers, Polynomials & Quadratic Functions", si: "තාත්වික සංඛ්‍යා, බහුපද හා වර්ගජ ශ්‍රිත" },
+        { id: "math_p02", num: "Pure 02", en: "Partial Fractions, Inequalities & Logarithms", si: "භාගික භාග, අසමානතා හා ලඝුගණක" },
+        { id: "math_p03", num: "Pure 03", en: "Trigonometry", si: "ත්‍රිකෝණමිතිය" },
+        { id: "math_p04", num: "Pure 04", en: "Straight Line & Circle", si: "සරල රේඛාව හා වෘත්තය" },
+        { id: "math_p05", num: "Pure 05", en: "Limits & Differentiation", si: "සීමා හා අවකලනය" },
+        { id: "math_p06", num: "Pure 06", en: "Integration", si: "අනුකලනය" },
+        { id: "math_p07", num: "Pure 07", en: "Binomial Expansion, Series & Mathematical Induction", si: "ද්විපද ප්‍රසාරණය, ශ්‍රේණි හා ගණිත අභ්‍යුහනය" },
+        { id: "math_p08", num: "Pure 08", en: "Permutations, Combinations, Matrices & Complex Numbers", si: "සංකරණ, සංයෝජන, න්‍යාස හා සංකීර්ණ සංඛ්‍යා" },
+        { id: "math_a01", num: "Applied 01", en: "Vectors & Systems of Coplanar Forces", si: "දෛශික හා ඒකතල බල පද්ධති" },
+        { id: "math_a02", num: "Applied 02", en: "Linear Motion, Relative Motion & Projectiles", si: "සරල රේඛීය චලිතය, සාපේක්ෂ චලිතය හා ප්‍රක්ෂිප්ත" },
+        { id: "math_a03", num: "Applied 03", en: "Equilibrium of Rigid Bodies, Friction & Frameworks", si: "දෘඪ වස්තු සමතුලිතතාව, ඝර්ෂණය හා සැකිලි" },
+        { id: "math_a04", num: "Applied 04", en: "Newton's Laws, Work, Power, Energy & Impulse", si: "නිව්ටන් නියම, කාර්යය, ශක්තිය හා ආවේගය" },
+        { id: "math_a05", num: "Applied 05", en: "Circular Motion, SHM & Centre of Mass", si: "වෘත්ත චලිතය, සරල අනුවර්තී චලිතය හා ස්කන්ධ කේන්ද්‍රය" },
+        { id: "math_a06", num: "Applied 06", en: "Probability & Statistics", si: "සම්භාවිතාව හා සංඛ්‍යානය" }
+      ]
+    };
+
+    // =========================================================================
+    // CLASSES DEFINITION (Exact Batches, Teachers, Subjects & Order)
+    // =========================================================================
+    const CLASSES = [
+      // 2026 Theory
+      { id: "chem_2026_theory", batch: "2026", type: "Theory", subject: "chemistry", teacher: "Amila Dasanayake", title: "Amila Dasanayake Chemistry 2026 Theory" },
+      { id: "phy_2026_theory",  batch: "2026", type: "Theory", subject: "physics",   teacher: "Anuradha Perera",  title: "Anuradha Perera Physics 2026 Theory" },
+      { id: "bio_2026_theory",  batch: "2026", type: "Theory", subject: "biology",   teacher: "Dinesh Muthugala", title: "Dinesh Muthugala Biology 2026 Theory" },
+      // 2026 Revision
+      { id: "chem_2026_rev",    batch: "2026", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake", title: "Amila Dasanayake Chemistry 2026 Revision" },
+      { id: "phy_2026_rev",     batch: "2026", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",  title: "Anuradha Perera Physics 2026 Revision" },
+      { id: "bio_2026_rev",     batch: "2026", type: "Revision", subject: "biology",   teacher: "Dinesh Muthugala", title: "Dinesh Muthugala Biology 2026 Revision" },
+      // 2027 Revision
+      { id: "chem_2027_rev",    batch: "2027", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake",  title: "Amila Dasanayake Chemistry 2027 Revision" },
+      { id: "phy_2027_rev",     batch: "2027", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",   title: "Anuradha Perera Physics 2027 Revision" },
+      { id: "bio_2027_rev",     batch: "2027", type: "Revision", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "Sashanka Dhanujaya Biology 2027 Revision" },
+      { id: "maths_2027_rev",   batch: "2027", type: "Revision", subject: "maths",     teacher: "Ruwan Darshana",    title: "Ruwan Darshana Com.Maths 2027 Revision" }
+    ];
+
+    // =========================================================================
+    // CUSTOM SUBJECT VECTOR ARTWORK (Inline SVG)
+    // =========================================================================
+    function getSubjectArt(subject) {
+      if (subject === "chemistry") {
+        // Erlenmeyer flask, bubbles & benzene ring
+        return `<svg width="160" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M58 18H92M65 18V46L40 94C37 100 41 107 48 107H102C109 107 113 100 110 94L85 46V18" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M49 78H101" stroke="currentColor" stroke-width="4" stroke-dasharray="6 5"/>
+          <circle cx="67" cy="91" r="4.5" fill="currentColor"/><circle cx="82" cy="86" r="3.5" fill="currentColor"/><circle cx="75" cy="67" r="3" fill="currentColor"/>
+          <polygon points="142,24 162,36 162,60 142,72 122,60 122,36" stroke="currentColor" stroke-width="4.5" fill="none"/>
+          <circle cx="142" cy="48" r="11" stroke="currentColor" stroke-width="3.5" fill="none"/>
+          <circle cx="122" cy="92" r="5" fill="currentColor"/><circle cx="154" cy="96" r="7" stroke="currentColor" stroke-width="3.5"/>
+          <line x1="127" y1="92" x2="147" y2="95" stroke="currentColor" stroke-width="3.5"/>
+        </svg>`;
+      }
+      if (subject === "physics") {
+        // Orbital atom, sine wave & prism rays
+        return `<svg width="160" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="75" cy="60" rx="46" ry="18" transform="rotate(30 75 60)" stroke="currentColor" stroke-width="4"/>
+          <ellipse cx="75" cy="60" rx="46" ry="18" transform="rotate(-30 75 60)" stroke="currentColor" stroke-width="4"/>
+          <ellipse cx="75" cy="60" rx="46" ry="18" transform="rotate(90 75 60)" stroke="currentColor" stroke-width="4"/>
+          <circle cx="75" cy="60" r="8" fill="currentColor"/>
+          <path d="M126 32 Q138 12, 150 32 T174 32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M126 88 Q138 68, 150 88 T174 88" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M148 48L138 64H150L144 76" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (subject === "biology") {
+        // DNA double helix, leaf & cell
+        return `<svg width="160" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M42 15C74 28 74 48 42 60C10 72 10 92 42 105" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M74 15C42 28 42 48 74 60C106 72 106 92 74 105" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="48" y1="26" x2="68" y2="26" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="48" y1="48" x2="68" y2="48" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="48" y1="72" x2="68" y2="72" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="48" y1="94" x2="68" y2="94" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M122 96C118 62 135 28 166 20C168 54 154 88 122 96Z" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M122 96C136 74 148 52 162 28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      // Com.Maths — Integral, Sigma, Pi & Coordinate Parabola
+      return `<svg width="165" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M46 98C36 98 34 86 40 60C46 34 44 22 34 22" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M98 24H66L84 60L66 96H98" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M116 96V24M116 96H172" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M122 86 Q144 18, 168 62" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        <circle cx="144" cy="48" r="4.5" fill="currentColor"/>
+      </svg>`;
+    }
+
+    function getSubjectThemeClass(subject) {
+      return {
+        chemistry: "theme-chemistry",
+        physics: "theme-physics",
+        biology: "theme-biology",
+        maths: "theme-maths"
+      }[subject] || "theme-physics";
+    }
+
+    function getSubjectBadgeMeta(subject) {
+      return {
+        chemistry: { label: "Chemistry", pill: "bg-black/15 text-amber-950" },
+        physics:   { label: "Physics",   pill: "bg-black/15 text-sky-950" },
+        biology:   { label: "Biology",   pill: "bg-black/20 text-white" },
+        maths:     { label: "Com.Maths", pill: "bg-white/15 text-blue-100" }
+      }[subject];
+    }
+
+    // =========================================================================
+    // DEFAULT STATE WITH TOOL-VERIFIED SAMPLE EDUCATIONAL PRESETS
+    // =========================================================================
+    function createDefaultData() {
+      return {
+        updatedAt: Date.now(),
+        admin: {
+          username: "admin",
+          password: "mindspark2026"
+        },
+        social: {
+          whatsapp: "https://wa.me/94700000000",
+          telegram: "https://t.me/mindspark_al",
+          tiktok: "https://www.tiktok.com/@januzzprojects",
+          facebook: "https://www.facebook.com/"
+        },
+        // Keyed by `${classId}__${unitId}` -> Array of { id, title, youtubeUrl, tuteUrl, tuteName, createdAt }
+        lessons: {
+          "chem_2026_theory__chem_01": [
+            {
+              id: "sample_chem_1",
+              title: "Atomic Structure — Electronic Configurations (Part 01)",
+              youtubeUrl: "https://www.youtube.com/watch?v=TcFI0q3oi4k",
+              tuteUrl: "https://drive.google.com/drive/my-drive",
+              tuteName: "Unit 01 - Atomic Structure Tute.pdf",
+              createdAt: Date.now()
+            }
+          ],
+          "maths_2027_rev__math_p01": [
+            {
+              id: "sample_math_1",
+              title: "Combined Mathematics — Syllabus Introduction & Foundations",
+              youtubeUrl: "https://www.youtube.com/watch?v=5qa2sk2uP3s",
+              tuteUrl: "https://drive.google.com/drive/my-drive",
+              tuteName: "Pure 01 - Foundations Tute.pdf",
+              createdAt: Date.now()
+            }
+          ]
+        }
+      };
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT & CLOUD SYNC
+    // =========================================================================
+    let appData = createDefaultData();
+    let isAdminLoggedIn = false;
+    let cloudApiUrl = DEFAULT_CLOUD_API_URL;
+    let pendingConfirmCallback = null;
+
+    let route = {
+      view: "home", // home | batch | classUnits | unitDetail | adminDashboard | adminClassEditor
+      batch: "2026",
+      classId: null,
+      unitId: null,
+      adminTab: "classes", // classes | social | settings
+      expandedUnitId: null,
+      editingPresetId: null
+    };
+
+    function getCloudUrl() {
+      if (DEFAULT_CLOUD_API_URL && DEFAULT_CLOUD_API_URL.startsWith("https://")) {
+        return DEFAULT_CLOUD_API_URL;
+      }
+      try {
+        const saved = localStorage.getItem(CLOUD_URL_KEY);
+        if (saved && saved.startsWith("https://")) return saved;
+      } catch (e) {}
+      return "";
+    }
+
+    function loadLocalData() {
+      cloudApiUrl = getCloudUrl();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.lessons && parsed.social && parsed.admin) {
+            appData = parsed;
+          }
+        }
+      } catch (e) {}
+      updateSyncBadge();
+    }
+
+    function saveLocalData() {
+      appData.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    function updateSyncBadge(statusOverride) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncLabel");
+      const refreshBtn = document.getElementById("refreshCloudBtn");
+      if (!dot || !label) return;
+
+      if (statusOverride === "syncing") {
+        dot.className = "w-2 h-2 rounded-full bg-sky-400 animate-ping";
+        label.textContent = "Syncing...";
+        return;
+      }
+      if (statusOverride === "error") {
+        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+        label.textContent = "Sync Error";
+        return;
+      }
+      if (cloudApiUrl) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        label.textContent = "Cloud Live";
+        refreshBtn.classList.remove("hidden");
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        label.textContent = "Local Mode";
+        refreshBtn.classList.add("hidden");
+      }
+    }
+
+    async function fetchCloudData(silent = false) {
+      if (!cloudApiUrl || !cloudApiUrl.startsWith("https://")) return false;
+      updateSyncBadge("syncing");
+      try {
+        const res = await fetch(cloudApiUrl + "?action=getData&t=" + Date.now(), {
+          method: "GET"
+        });
+        const json = await res.json();
+        if (json && json.status === "ok" && json.data) {
+          appData = Object.assign(createDefaultData(), json.data);
+          saveLocalData();
+          updateSyncBadge();
+          render();
+          if (!silent) showToast("Cloud data synced live!", "success");
+          return true;
+        }
+        updateSyncBadge("error");
+        if (!silent) showToast("Could not read Cloud database.", "error");
+        return false;
+      } catch (err) {
+        updateSyncBadge("error");
+        if (!silent) showToast("Cloud sync unavailable. Showing local data.", "error");
+        return false;
+      }
+    }
+
+    async function pushCloudData() {
+      saveLocalData();
+      if (!cloudApiUrl || !cloudApiUrl.startsWith("https://")) return true;
+      updateSyncBadge("syncing");
+      try {
+        // Use text/plain to avoid CORS preflight with Google Apps Script Web Apps
+        const res = await fetch(cloudApiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "saveData",
+            payload: appData
+          })
+        });
+        const json = await res.json();
+        if (json && json.status === "ok") {
+          updateSyncBadge();
+          return true;
+        }
+        updateSyncBadge("error");
+        showToast("Saved locally, but Cloud sync returned an error.", "error");
+        return false;
+      } catch (err) {
+        updateSyncBadge("error");
+        showToast("Saved locally. Cloud sync failed (check Web App URL).", "error");
+        return false;
+      }
+    }
+
+    async function uploadTuteToDrive(file, classTitle, unitName) {
+      if (!cloudApiUrl || !cloudApiUrl.startsWith("https://")) {
+        return { ok: false, reason: "no_cloud" };
+      }
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const base64 = String(reader.result).split(",")[1];
+            const res = await fetch(cloudApiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "uploadTute",
+                fileName: file.name,
+                mimeType: file.type || "application/pdf",
+                folderLabel: classTitle + " - " + unitName,
+                base64Data: base64
+              })
+            });
+            const json = await res.json();
+            if (json && json.status === "ok" && json.driveUrl) {
+              resolve({ ok: true, driveUrl: json.driveUrl, fileName: file.name });
+            } else {
+              resolve({ ok: false, reason: json.message || "Upload failed" });
+            }
+          } catch (e) {
+            resolve({ ok: false, reason: "Network error during Drive upload" });
+          }
+        };
+        reader.onerror = () => resolve({ ok: false, reason: "File read error" });
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return "";
+      const trimmed = String(url).trim();
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/live\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+        /^([A-Za-z0-9_-]{11})$/
+      ];
+      for (const p of patterns) {
+        const m = trimmed.match(p);
+        if (m && m[1]) return m[1];
+      }
+      return "";
+    }
+
+    function getYouTubeDirectLink(url) {
+      const id = extractYouTubeId(url);
+      if (id) return "https://youtu.be/" + id;
+      return url || "#";
+    }
+
+    function getYouTubeThumb(url) {
+      const id = extractYouTubeId(url);
+      if (id) return "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
+      return "";
+    }
+
+    function getUnitPresets(classId, unitId) {
+      const key = classId + "__" + unitId;
+      return Array.isArray(appData.lessons[key]) ? appData.lessons[key] : [];
+    }
+
+    function getClassTotalPresets(classId) {
+      const prefix = classId + "__";
+      let total = 0;
+      Object.keys(appData.lessons).forEach((k) => {
+        if (k.startsWith(prefix) && Array.isArray(appData.lessons[k])) {
+          total += appData.lessons[k].length;
+        }
+      });
+      return total;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-950/95 border-emerald-500/50 text-emerald-200",
+        error:   "bg-rose-950/95 border-rose-500/50 text-rose-200",
+        info:    "bg-slate-900/95 border-sky-500/50 text-sky-200"
+      }[type] || "bg-slate-900/95 border-slate-700 text-slate-200";
+      el.className = "px-4 py-3 rounded-xl border text-xs font-semibold shadow-xl backdrop-blur-md view-enter " + colors;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function openConfirmModal(message, onConfirm) {
+      document.getElementById("confirmModalMsg").textContent = message;
+      pendingConfirmCallback = onConfirm;
+      const modal = document.getElementById("confirmModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmCallback = null;
+      const modal = document.getElementById("confirmModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginErrorBox").classList.add("hidden");
+      document.getElementById("loginUsername").value = "";
+      document.getElementById("loginPassword").value = "";
+      const modal = document.getElementById("adminLoginModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => document.getElementById("loginUsername").focus(), 60);
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById("adminLoginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateTopAdminButton() {
+      const txt = document.getElementById("topAdminBtnText");
+      if (!txt) return;
+      if (isAdminLoggedIn) {
+        txt.textContent = route.view.startsWith("admin") ? "Normal Site" : "Admin Panel";
+      } else {
+        txt.textContent = "Admin";
+      }
+    }
+
+    // =========================================================================
+    // REUSABLE CLASS BUTTON COMPONENT (Used in both Normal Site & Admin Site)
+    // =========================================================================
+    function renderClassButton(cls, isAdminMode) {
+      const themeClass = getSubjectThemeClass(cls.subject);
+      const badge = getSubjectBadgeMeta(cls.subject);
+      const count = getClassTotalPresets(cls.id);
+      const artSvg = getSubjectArt(cls.subject);
+
+      return `
+        <button type="button"
+          data-action="${isAdminMode ? "adminOpenClass" : "studentOpenClass"}"
+          data-class-id="${cls.id}"
+          class="subject-btn ${themeClass} w-full text-left rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/60">
+          <div class="relative z-10 pr-20">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${badge.pill}">
+                ${badge.label} &bull; ${cls.batch} ${cls.type}
+              </span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-black/20 ${cls.subject === 'chemistry' || cls.subject === 'physics' ? 'text-slate-950' : 'text-white'}">
+                ${count} ${count === 1 ? "Lesson" : "Lessons"}
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold tracking-tight leading-snug">
+              ${escapeHtml(cls.title)}
+            </h3>
+            <p class="text-xs sm:text-sm opacity-85 mt-1 font-medium">
+              ${isAdminMode ? "Click to edit syllabus units & upload presets →" : "Click to browse syllabus units, recordings & tutes →"}
+            </p>
+          </div>
+          <div class="art-layer">${artSvg}</div>
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // VIEWS RENDERERS
+    // =========================================================================
+    function renderHomeView() {
+      const s = appData.social || {};
+      return `
+        <section class="view-enter flex flex-col items-center text-center pt-4 sm:pt-8 pb-6">
+          <!-- Animated Spark Emblem -->
+          <div class="spark-float mb-5">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-sky-400 via-amber-400 to-purple-500 p-[2px] spark-glow">
+              <div class="w-full h-full rounded-3xl bg-slate-950 flex items-center justify-center">
+                <svg class="w-9 h-9 sm:w-11 sm:h-11 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-sky-500/10 border border-sky-400/30 text-sky-300 mb-3">
+            Sri Lanka G.C.E. A/L Educational Hub
+          </span>
+
+          <h1 class="mind-spark-title text-5xl sm:text-7xl font-black tracking-tight leading-tight">
+            Mind Spark
+          </h1>
+
+          <p class="mt-3 text-lg sm:text-2xl font-semibold text-slate-300 tracking-wide">
+            Study With Us
+          </p>
+
+          <!-- Batch Buttons -->
+          <div class="mt-9 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <button type="button" data-action="openBatch" data-batch="2026"
+              class="group relative overflow-hidden rounded-2xl p-6 text-left bg-gradient-to-br from-sky-500/20 via-indigo-500/20 to-purple-600/25 border border-sky-400/40 hover:border-sky-300 shadow-xl shadow-sky-900/30 hover:-translate-y-1 transition duration-200">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-400 text-slate-950">A/L 2026</span>
+                <svg class="w-6 h-6 text-sky-300 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white leading-snug">2026 Recordings + Tutes</div>
+              <p class="text-xs text-slate-300 mt-1.5">Theory &amp; Revision — Chemistry, Physics, Biology</p>
+            </button>
+
+            <button type="button" data-action="openBatch" data-batch="2027"
+              class="group relative overflow-hidden rounded-2xl p-6 text-left bg-gradient-to-br from-emerald-500/20 via-teal-500/20 to-amber-500/20 border border-emerald-400/40 hover:border-emerald-300 shadow-xl shadow-emerald-900/30 hover:-translate-y-1 transition duration-200">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-400 text-slate-950">A/L 2027</span>
+                <svg class="w-6 h-6 text-emerald-300 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white leading-snug">2027 Recordings + Tutes</div>
+              <p class="text-xs text-slate-300 mt-1.5">Revision — Chemistry, Physics, Biology, Com.Maths</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- Divider Line Ending Hero Section -->
+        <div class="my-10 w-full h-px bg-gradient-to-r from-transparent via-slate-600/80 to-transparent"></div>
+
+        <!-- Contact Us Section -->
+        <section class="view-enter max-w-2xl mx-auto text-center pb-10">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Contact Us</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mb-6">Join our official study channels &amp; social communities</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <a href="${escapeHtml(s.whatsapp || '#')}" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 hover:border-emerald-400 text-emerald-300 transition hover:-translate-y-0.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.19-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+              <span class="text-xs font-bold text-white">WhatsApp</span>
+            </a>
+
+            <a href="${escapeHtml(s.telegram || '#')}" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 hover:border-sky-400 text-sky-300 transition hover:-translate-y-0.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span class="text-xs font-bold text-white">Telegram</span>
+            </a>
+
+            <a href="${escapeHtml(s.tiktok || '#')}" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/35 hover:border-pink-400 text-pink-300 transition hover:-translate-y-0.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span class="text-xs font-bold text-white">TikTok</span>
+            </a>
+
+            <a href="${escapeHtml(s.facebook || '#')}" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/35 hover:border-blue-400 text-blue-300 transition hover:-translate-y-0.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              <span class="text-xs font-bold text-white">Facebook</span>
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBatchView() {
+      const batch = route.batch;
+      const theoryClasses = CLASSES.filter((c) => c.batch === batch && c.type === "Theory");
+      const revClasses = CLASSES.filter((c) => c.batch === batch && c.type === "Revision");
+
+      return `
+        <section class="view-enter max-w-3xl mx-auto">
+          <div class="flex items-center justify-between gap-3 mb-7">
+            <button type="button" data-action="goHome" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back to Home
+            </button>
+            <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-sky-500/15 border border-sky-400/35 text-sky-300">
+              ${batch} Recordings + Tutes
+            </span>
+          </div>
+
+          <div class="mb-8">
+            <h1 class="text-2xl sm:text-3xl font-black text-white">${batch} A/L Recordings &amp; Tutes</h1>
+            <p class="text-sm text-slate-400 mt-1">Select your class below to view syllabus units, recordings &amp; tutes.</p>
+          </div>
+
+          ${theoryClasses.length > 0 ? `
+            <div class="mb-4">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3 pl-1">Theory Classes (${batch})</h2>
+              <div class="space-y-4">
+                ${theoryClasses.map((c) => renderClassButton(c, false)).join("")}
+              </div>
+            </div>
+            <!-- Divider Line Between Theory & Revision -->
+            <div class="my-8 w-full h-px bg-gradient-to-r from-transparent via-slate-500/80 to-transparent"></div>
+          ` : ""}
+
+          <div>
+            <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3 pl-1">Revision Classes (${batch})</h2>
+            <div class="space-y-4">
+              ${revClasses.map((c) => renderClassButton(c, false)).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderClassUnitsView() {
+      const cls = CLASSES.find((c) => c.id === route.classId);
+      if (!cls) return renderHomeView();
+      const units = SYLLABUS[cls.subject] || [];
+      const themeClass = getSubjectThemeClass(cls.subject);
+
+      return `
+        <section class="view-enter max-w-3xl mx-auto">
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <button type="button" data-action="openBatch" data-batch="${cls.batch}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back to ${cls.batch} Classes
+            </button>
+          </div>
+
+          <!-- Class Banner -->
+          <div class="subject-btn ${themeClass} rounded-2xl p-6 mb-7">
+            <div class="relative z-10 pr-16">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/20 mb-2">
+                ${cls.batch} ${cls.type} &bull; ${units.length} Syllabus Units
+              </span>
+              <h1 class="text-xl sm:text-2xl font-black leading-snug">${escapeHtml(cls.title)}</h1>
+            </div>
+            <div class="art-layer">${getSubjectArt(cls.subject)}</div>
+          </div>
+
+          <!-- Units Vertical List -->
+          <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3 pl-1">Select a Lesson / Unit</h2>
+          <div class="space-y-3">
+            ${units.map((u, idx) => {
+              const presets = getUnitPresets(cls.id, u.id);
+              return `
+                <button type="button" data-action="studentOpenUnit" data-class-id="${cls.id}" data-unit-id="${u.id}"
+                  class="w-full glass-panel hover:bg-slate-800/80 border border-slate-800 hover:border-sky-400/50 rounded-2xl p-4 sm:p-5 text-left flex items-center justify-between gap-4 transition group">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <span class="shrink-0 w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs font-extrabold text-sky-400 group-hover:bg-sky-500/20 group-hover:border-sky-400/50 transition">
+                      ${String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="text-sm sm:text-base font-bold text-white group-hover:text-sky-300 transition truncate">
+                        ${escapeHtml(u.num)} — ${escapeHtml(u.en)}
+                      </div>
+                      <div class="text-xs text-slate-400 mt-0.5 truncate">${escapeHtml(u.si)}</div>
+                    </div>
+                  </div>
+                  <div class="shrink-0 flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${presets.length > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-slate-800 text-slate-400 border border-slate-700'}">
+                      ${presets.length} ${presets.length === 1 ? "Video" : "Videos"}
+                    </span>
+                    <svg class="w-4 h-4 text-slate-400 group-hover:text-sky-300 group-hover:translate-x-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderUnitDetailView() {
+      const cls = CLASSES.find((c) => c.id === route.classId);
+      if (!cls) return renderHomeView();
+      const unit = (SYLLABUS[cls.subject] || []).find((u) => u.id === route.unitId);
+      if (!unit) return renderClassUnitsView();
+      const presets = getUnitPresets(cls.id, unit.id);
+
+      return `
+        <section class="view-enter max-w-3xl mx-auto">
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <button type="button" data-action="studentOpenClass" data-class-id="${cls.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back to Lessons
+            </button>
+            <span class="text-xs font-semibold text-slate-400 truncate max-w-[220px] sm:max-w-none">${escapeHtml(cls.title)}</span>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 mb-7 border border-slate-700/80">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-1">${escapeHtml(unit.num)}</span>
+            <h1 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(unit.en)}</h1>
+            <p class="text-sm text-slate-400 mt-1">${escapeHtml(unit.si)}</p>
+          </div>
+
+          ${presets.length === 0 ? `
+            <div class="glass-panel rounded-2xl p-10 text-center border border-slate-800">
+              <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-800/90 flex items-center justify-center text-slate-400">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </div>
+              <h3 class="text-base font-bold text-white">No Recordings Added Yet</h3>
+              <p class="text-xs text-slate-400 mt-1">මෙම පාඩමට අදාල Recordings සහ Tutes ළඟදීම Admin විසින් එකතු කරනු ලැබේ.</p>
+            </div>
+          ` : `
+            <div class="space-y-6">
+              ${presets.map((p, i) => {
+                const thumb = getYouTubeThumb(p.youtubeUrl);
+                const ytDirect = getYouTubeDirectLink(p.youtubeUrl);
+                const hasTute = Boolean(p.tuteUrl && p.tuteUrl.trim());
+                return `
+                  <article class="glass-panel rounded-2xl p-5 sm:p-6 border border-slate-700/80 shadow-xl">
+                    <div class="flex flex-col sm:flex-row gap-5 items-start">
+                      <!-- Compact YouTube Preview Box -->
+                      <a href="${escapeHtml(ytDirect)}" target="_blank" rel="noopener noreferrer"
+                        class="relative shrink-0 w-full sm:w-56 aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-700 group block">
+                        ${thumb ? `
+                          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        ` : `
+                          <div class="w-full h-full flex items-center justify-center text-slate-500 text-xs font-semibold">YouTube Preview</div>
+                        `}
+                        <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 flex items-center justify-center transition">
+                          <span class="w-12 h-9 rounded-xl bg-red-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                            <svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                          </span>
+                        </div>
+                      </a>
+
+                      <!-- Title + Red YouTube Button + Yellow Google Drive Button -->
+                      <div class="flex-1 min-w-0 w-full">
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-700 mb-2">
+                          Recording #${i + 1}
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug mb-4">
+                          ${escapeHtml(p.title)}
+                        </h2>
+
+                        <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                          <!-- Red Watch Recording On YouTube Button -->
+                          <a href="${escapeHtml(ytDirect)}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl font-bold text-sm bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/30 transition hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            <span>Watch Recording On YouTube</span>
+                          </a>
+
+                          <!-- Yellow Download Tute Now Button with Google Drive Logo -->
+                          ${hasTute ? `
+                            <a href="${escapeHtml(p.tuteUrl)}" target="_blank" rel="noopener noreferrer"
+                              class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl font-extrabold text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-lg shadow-amber-500/25 transition hover:-translate-y-0.5">
+                              <svg class="w-5 h-5 shrink-0" viewBox="0 0 87.3 78" xmlns="http://www.w3.org/2000/svg">
+                                <path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/>
+                                <path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/>
+                                <path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/>
+                                <path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/>
+                                <path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/>
+                                <path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
+                              </svg>
+                              <span>Download Tute Now</span>
+                            </a>
+                          ` : `
+                            <span class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-400 border border-slate-700">
+                              No Tute Attached Yet
+                            </span>
+                          `}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // ADMIN DASHBOARD VIEW
+    // =========================================================================
+    function renderAdminDashboardView() {
+      const theory2026 = CLASSES.filter((c) => c.batch === "2026" && c.type === "Theory");
+      const rev2026 = CLASSES.filter((c) => c.batch === "2026" && c.type === "Revision");
+      const rev2027 = CLASSES.filter((c) => c.batch === "2027");
+      const s = appData.social || {};
+
+      return `
+        <section class="view-enter max-w-4xl mx-auto">
+          <!-- Admin Top Header -->
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-6 border border-sky-500/30 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" data-action="goHome" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-md transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                Back to Normal Site
+              </button>
+              <div>
+                <h1 class="text-base sm:text-lg font-black text-white">Mind Spark Admin Panel</h1>
+                <p class="text-[11px] text-slate-400">Upload recordings, tutes, social links &amp; sync live</p>
+              </div>
+            </div>
+            <button type="button" data-action="adminLogout" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 transition">
+              Logout
+            </button>
+          </div>
+
+          <!-- Admin Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <button type="button" data-action="adminTab" data-tab="classes"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${route.adminTab === 'classes' ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700'}">
+              2026 &amp; 2027 Classes
+            </button>
+            <button type="button" data-action="adminTab" data-tab="social"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${route.adminTab === 'social' ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700'}">
+              Contact Us Links
+            </button>
+            <button type="button" data-action="adminTab" data-tab="settings"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${route.adminTab === 'settings' ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700'}">
+              Cloud Sync &amp; Password
+            </button>
+          </div>
+
+          ${route.adminTab === "classes" ? `
+            <div class="space-y-8">
+              <div>
+                <h2 class="text-sm font-black uppercase tracking-wider text-sky-300 mb-3">2026 Theory Classes</h2>
+                <div class="space-y-3.5">
+                  ${theory2026.map((c) => renderClassButton(c, true)).join("")}
+                </div>
+              </div>
+
+              <div class="w-full h-px bg-gradient-to-r from-transparent via-slate-600/80 to-transparent"></div>
+
+              <div>
+                <h2 class="text-sm font-black uppercase tracking-wider text-sky-300 mb-3">2026 Revision Classes</h2>
+                <div class="space-y-3.5">
+                  ${rev2026.map((c) => renderClassButton(c, true)).join("")}
+                </div>
+              </div>
+
+              <div class="w-full h-px bg-gradient-to-r from-transparent via-slate-600/80 to-transparent"></div>
+
+              <div>
+                <h2 class="text-sm font-black uppercase tracking-wider text-emerald-300 mb-3">2027 Revision Classes</h2>
+                <div class="space-y-3.5">
+                  ${rev2027.map((c) => renderClassButton(c, true)).join("")}
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          ${route.adminTab === "social" ? `
+            <div class="glass-panel rounded-2xl p-6 border border-slate-700/80">
+              <h2 class="text-lg font-extrabold text-white mb-1">Contact Us — Social Media Links</h2>
+              <p class="text-xs text-slate-400 mb-5">Update your WhatsApp, Telegram, TikTok, and Facebook links. Changes appear immediately on the Home page.</p>
+              <form id="socialLinksForm" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-300 mb-1.5">WhatsApp Link</label>
+                  <input id="socialWhatsapp" type="url" value="${escapeHtml(s.whatsapp || '')}" placeholder="https://wa.me/947xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-sky-300 mb-1.5">Telegram Link</label>
+                  <input id="socialTelegram" type="url" value="${escapeHtml(s.telegram || '')}" placeholder="https://t.me/yourchannel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-pink-300 mb-1.5">TikTok Link</label>
+                  <input id="socialTiktok" type="url" value="${escapeHtml(s.tiktok || '')}" placeholder="https://www.tiktok.com/@username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-pink-400 outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-blue-300 mb-1.5">Facebook Link</label>
+                  <input id="socialFacebook" type="url" value="${escapeHtml(s.facebook || '')}" placeholder="https://www.facebook.com/yourpage" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-blue-400 outline-none text-sm text-white" />
+                </div>
+                <button type="submit" class="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 shadow-lg transition">
+                  Save Social Links
+                </button>
+              </form>
+            </div>
+          ` : ""}
+
+          ${route.adminTab === "settings" ? `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Change Admin Credentials -->
+              <div class="glass-panel rounded-2xl p-6 border border-slate-700/80">
+                <h2 class="text-base font-extrabold text-white mb-1">Change Admin Username &amp; Password</h2>
+                <p class="text-xs text-slate-400 mb-4">Update your login credentials directly from here.</p>
+                <form id="changeCredsForm" class="space-y-3.5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">New Username</label>
+                    <input id="newAdminUser" type="text" required value="${escapeHtml(appData.admin.username)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">New Password</label>
+                    <input id="newAdminPass" type="password" required placeholder="Enter new password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Confirm New Password</label>
+                    <input id="confirmAdminPass" type="password" required placeholder="Re-enter new password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                  </div>
+                  <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition">
+                    Update Username &amp; Password
+                  </button>
+                </form>
+              </div>
+
+              <!-- 100% Free Cloud Sync + Google Drive Auto-Upload -->
+              <div class="glass-panel rounded-2xl p-6 border border-slate-700/80">
+                <h2 class="text-base font-extrabold text-white mb-1">Free Real-Time Cloud Sync &amp; Google Drive Upload</h2>
+                <p class="text-xs text-slate-400 mb-4">Connect your free Google Apps Script Web App URL (included in <code class="text-sky-300">google-apps-script/Code.gs</code>) so all devices see updates instantly &amp; Tutes auto-upload to Google Drive.</p>
+                <form id="cloudConfigForm" class="space-y-3.5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Google Apps Script Web App URL</label>
+                    <input id="cloudApiInput" type="url" value="${escapeHtml(cloudApiUrl)}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-400 outline-none text-xs text-white" />
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl font-bold text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+                      Save &amp; Sync Cloud
+                    </button>
+                    <button type="button" data-action="exportBackup" class="px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+                      Export JSON Backup
+                    </button>
+                  </div>
+                </form>
+                <div class="mt-4 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+                  <strong class="text-amber-300">Tip (GitHub Pages):</strong> Deploy කරනකොට <code class="text-slate-200">index.html</code> ඇතුලේ තියෙන <code class="text-sky-300">DEFAULT_CLOUD_API_URL</code> එකටත් මේ Web App URL එකම paste කරලා push කරන්න. එතකොට ඕනෑම ඩිවයිස් එකකින් එන ළමයෙක්ට ඔයා දාන දේවල් එවෙලෙම පේනවා!
+                </div>
+              </div>
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // ADMIN CLASS SYLLABUS EDITOR VIEW
+    // =========================================================================
+    function renderAdminClassEditorView() {
+      const cls = CLASSES.find((c) => c.id === route.classId);
+      if (!cls) return renderAdminDashboardView();
+      const units = SYLLABUS[cls.subject] || [];
+      const themeClass = getSubjectThemeClass(cls.subject);
+
+      return `
+        <section class="view-enter max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <button type="button" data-action="openAdminDashboard" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+                Back to Admin Classes
+              </button>
+              <button type="button" data-action="goHome" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 transition">
+                Normal Site
+              </button>
+            </div>
+            <span class="text-xs font-semibold text-slate-400">${units.length} Official A/L Units</span>
+          </div>
+
+          <!-- Class Header Banner -->
+          <div class="subject-btn ${themeClass} rounded-2xl p-5 sm:p-6 mb-7">
+            <div class="relative z-10 pr-16">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/20 mb-1.5">
+                Admin Syllabus Editor
+              </span>
+              <h1 class="text-xl sm:text-2xl font-black">${escapeHtml(cls.title)}</h1>
+            </div>
+            <div class="art-layer">${getSubjectArt(cls.subject)}</div>
+          </div>
+
+          <!-- Expandable Syllabus Units -->
+          <div class="space-y-4">
+            ${units.map((u, idx) => {
+              const presets = getUnitPresets(cls.id, u.id);
+              const isOpen = route.expandedUnitId === u.id;
+              const editingPreset = isOpen && route.editingPresetId
+                ? presets.find((p) => p.id === route.editingPresetId)
+                : null;
+
+              return `
+                <div class="glass-panel rounded-2xl border ${isOpen ? 'border-sky-400/60 shadow-lg shadow-sky-950/40' : 'border-slate-800'} overflow-hidden transition">
+                  <button type="button" data-action="toggleAdminUnit" data-unit-id="${u.id}"
+                    class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 hover:bg-slate-800/60 transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="shrink-0 w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-extrabold text-sky-400">
+                        ${String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="text-sm sm:text-base font-bold text-white truncate">${escapeHtml(u.num)} — ${escapeHtml(u.en)}</div>
+                        <div class="text-xs text-slate-400 truncate">${escapeHtml(u.si)}</div>
+                      </div>
+                    </div>
+                    <div class="shrink-0 flex items-center gap-2.5">
+                      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${presets.length > 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
+                        ${presets.length} ${presets.length === 1 ? "Preset" : "Presets"}
+                      </span>
+                      <svg class="w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-sky-400' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                  </button>
+
+                  ${isOpen ? `
+                    <div class="p-4 sm:p-6 pt-2 border-t border-slate-800/90 bg-slate-950/45 space-y-5">
+                      <!-- Existing Presets List -->
+                      ${presets.length > 0 ? `
+                        <div class="space-y-3">
+                          <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Uploaded Presets (${presets.length})</h3>
+                            <button type="button" data-action="newPresetForm" data-unit-id="${u.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 transition">
+                              + Add New Preset
+                            </button>
+                          </div>
+                          ${presets.map((p, pIdx) => `
+                            <div class="rounded-xl p-3.5 bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                              <div class="flex items-center gap-3 min-w-0">
+                                ${getYouTubeThumb(p.youtubeUrl) ? `
+                                  <img src="${escapeHtml(getYouTubeThumb(p.youtubeUrl))}" alt="" class="w-20 h-12 rounded-lg object-cover shrink-0 border border-slate-700" />
+                                ` : `
+                                  <div class="w-20 h-12 rounded-lg bg-slate-800 shrink-0 flex items-center justify-center text-[10px] text-slate-500">Video</div>
+                                `}
+                                <div class="min-w-0">
+                                  <div class="text-sm font-bold text-white truncate">${pIdx + 1}. ${escapeHtml(p.title)}</div>
+                                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(p.youtubeUrl)}</div>
+                                  <div class="text-[11px] text-amber-300 truncate">${p.tuteUrl ? "Tute: " + escapeHtml(p.tuteName || p.tuteUrl) : "No Tute Linked"}</div>
+                                </div>
+                              </div>
+                              <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" data-action="editPreset" data-unit-id="${u.id}" data-preset-id="${p.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 transition">Edit</button>
+                                <button type="button" data-action="deletePreset" data-class-id="${cls.id}" data-unit-id="${u.id}" data-preset-id="${p.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 transition">Delete</button>
+                              </div>
+                            </div>
+                          `).join("")}
+                        </div>
+                      ` : ""}
+
+                      <!-- Add / Edit Preset Form -->
+                      <form id="presetForm" data-class-id="${cls.id}" data-unit-id="${u.id}" class="rounded-2xl p-4 sm:p-5 bg-slate-900/90 border border-sky-500/30 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                          <h3 class="text-sm font-extrabold text-sky-300">
+                            ${editingPreset ? "Edit Recording & Tute Preset" : "Add Recording & Tute Preset"}
+                          </h3>
+                          ${editingPreset ? `
+                            <button type="button" data-action="newPresetForm" data-unit-id="${u.id}" class="text-xs font-semibold text-slate-400 hover:text-white">Cancel Edit</button>
+                          ` : ""}
+                        </div>
+
+                        <div>
+                          <label class="block text-xs font-bold text-slate-300 mb-1.5">Lesson Title (පාඩමේ නම)</label>
+                          <input id="presetTitleInput" type="text" required value="${escapeHtml(editingPreset ? editingPreset.title : '')}" placeholder="උදා: Day 01 - Atomic Structure Part 1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                        </div>
+
+                        <div>
+                          <label class="block text-xs font-bold text-slate-300 mb-1.5">YouTube Recording Link</label>
+                          <input id="presetYtInput" type="url" required value="${escapeHtml(editingPreset ? editingPreset.youtubeUrl : '')}" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-red-400 outline-none text-sm text-white" />
+                          <div id="liveYtPreviewWrap" class="mt-2.5 ${editingPreset && getYouTubeThumb(editingPreset.youtubeUrl) ? '' : 'hidden'}">
+                            <div class="inline-flex items-center gap-3 p-2 rounded-xl bg-slate-950 border border-slate-800">
+                              <img id="liveYtPreviewImg" src="${editingPreset ? escapeHtml(getYouTubeThumb(editingPreset.youtubeUrl)) : ''}" alt="YouTube Thumbnail" class="w-24 h-14 rounded-lg object-cover" />
+                              <span class="text-xs font-semibold text-emerald-300">YouTube Preview Ready!</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Tute Document Upload OR Drive Link -->
+                        <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                          <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-bold text-amber-300">Tute Document (Google Drive Upload / Link)</label>
+                            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer transition">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                              <span id="uploadTuteBtnText">Add Tute File (Auto Drive)</span>
+                              <input id="tuteFileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" class="hidden" />
+                            </label>
+                          </div>
+                          <div>
+                            <input id="presetTuteUrlInput" type="url" value="${escapeHtml(editingPreset ? editingPreset.tuteUrl : '')}" placeholder="OR paste Google Drive link here (https://drive.google.com/...)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 outline-none text-sm text-white" />
+                            <input id="presetTuteNameInput" type="hidden" value="${escapeHtml(editingPreset ? editingPreset.tuteName : '')}" />
+                          </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                          <button type="submit" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white shadow-lg transition">
+                            ${editingPreset ? "Update Preset" : "Save Preset"}
+                          </button>
+                          <button type="button" data-action="saveAndAddAnother" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 transition">
+                            + Save &amp; Add Another Preset
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN RENDER & EVENT DELEGATION
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("appRoot");
+      if (!root) return;
+
+      updateTopAdminButton();
+
+      if (route.view === "home") {
+        root.innerHTML = renderHomeView();
+      } else if (route.view === "batch") {
+        root.innerHTML = renderBatchView();
+      } else if (route.view === "classUnits") {
+        root.innerHTML = renderClassUnitsView();
+      } else if (route.view === "unitDetail") {
+        root.innerHTML = renderUnitDetailView();
+      } else if (route.view === "adminDashboard") {
+        root.innerHTML = isAdminLoggedIn ? renderAdminDashboardView() : renderHomeView();
+      } else if (route.view === "adminClassEditor") {
+        root.innerHTML = isAdminLoggedIn ? renderAdminClassEditorView() : renderHomeView();
+      }
+
+      attachDynamicFormListeners();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function saveCurrentPresetForm(keepFormCleanForNext = false) {
+      const form = document.getElementById("presetForm");
+      if (!form) return;
+      const classId = form.dataset.classId;
+      const unitId = form.dataset.unitId;
+      const title = document.getElementById("presetTitleInput").value.trim();
+      const youtubeUrl = document.getElementById("presetYtInput").value.trim();
+      const tuteUrl = document.getElementById("presetTuteUrlInput").value.trim();
+      const tuteName = document.getElementById("presetTuteNameInput").value.trim();
+
+      if (!title || !youtubeUrl) {
+        showToast("Please enter both Lesson Title and YouTube Link.", "error");
+        return;
+      }
+
+      const key = classId + "__" + unitId;
+      if (!Array.isArray(appData.lessons[key])) appData.lessons[key] = [];
+
+      if (route.editingPresetId) {
+        const idx = appData.lessons[key].findIndex((p) => p.id === route.editingPresetId);
+        if (idx !== -1) {
+          appData.lessons[key][idx] = {
+            ...appData.lessons[key][idx],
+            title,
+            youtubeUrl,
+            tuteUrl,
+            tuteName: tuteName || appData.lessons[key][idx].tuteName || "Tute Document"
+          };
+        }
+        route.editingPresetId = null;
+        showToast("Preset updated & synced!", "success");
+      } else {
+        appData.lessons[key].push({
+          id: "preset_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title,
+          youtubeUrl,
+          tuteUrl,
+          tuteName: tuteName || "Tute Document",
+          createdAt: Date.now()
+        });
+        showToast(keepFormCleanForNext ? "Preset added! Ready for the next preset." : "New preset added & synced!", "success");
+      }
+
+      pushCloudData();
+      render();
+      if (keepFormCleanForNext) {
+        setTimeout(() => {
+          const t = document.getElementById("presetTitleInput");
+          if (t) t.focus();
+        }, 60);
+      }
+    }
+
+    function attachDynamicFormListeners() {
+      // Live YouTube Thumbnail Preview while typing/pasting
+      const ytInput = document.getElementById("presetYtInput");
+      if (ytInput) {
+        ytInput.addEventListener("input", () => {
+          const thumb = getYouTubeThumb(ytInput.value);
+          const wrap = document.getElementById("liveYtPreviewWrap");
+          const img = document.getElementById("liveYtPreviewImg");
+          if (thumb && wrap && img) {
+            img.src = thumb;
+            wrap.classList.remove("hidden");
+          } else if (wrap) {
+            wrap.classList.add("hidden");
+          }
+        });
+      }
+
+      // Preset Form Submit
+      const presetForm = document.getElementById("presetForm");
+      if (presetForm) {
+        presetForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          saveCurrentPresetForm(false);
+        });
+      }
+
+      // Auto Upload Tute File to Google Drive
+      const tuteFileInput = document.getElementById("tuteFileInput");
+      if (tuteFileInput) {
+        tuteFileInput.addEventListener("change", async () => {
+          const file = tuteFileInput.files && tuteFileInput.files[0];
+          if (!file) return;
+          const btnText = document.getElementById("uploadTuteBtnText");
+          const cls = CLASSES.find((c) => c.id === route.classId);
+          const unit = cls ? (SYLLABUS[cls.subject] || []).find((u) => u.id === route.expandedUnitId) : null;
+
+          if (!cloudApiUrl) {
+            showToast("Cloud Sync not connected yet! Connect Google Apps Script in Settings for auto Drive upload, or paste a Drive link below.", "info");
+            tuteFileInput.value = "";
+            return;
+          }
+
+          if (file.size > 15 * 1024 * 1024) {
+            showToast("File is over 15MB. For large PDFs, upload to Google Drive and paste the link directly.", "error");
+            tuteFileInput.value = "";
+            return;
+          }
+
+          if (btnText) btnText.textContent = "Uploading to Drive...";
+          const result = await uploadTuteToDrive(file, cls ? cls.title : "MindSpark", unit ? unit.num : "Tute");
+          if (btnText) btnText.textContent = "Add Tute File (Auto Drive)";
+          tuteFileInput.value = "";
+
+          if (result.ok) {
+            document.getElementById("presetTuteUrlInput").value = result.driveUrl;
+            document.getElementById("presetTuteNameInput").value = result.fileName;
+            showToast("Uploaded to Google Drive! Public link filled automatically.", "success");
+          } else {
+            showToast("Drive upload error: " + result.reason, "error");
+          }
+        });
+      }
+
+      // Social Links Form
+      const socialForm = document.getElementById("socialLinksForm");
+      if (socialForm) {
+        socialForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          appData.social = {
+            whatsapp: document.getElementById("socialWhatsapp").value.trim(),
+            telegram: document.getElementById("socialTelegram").value.trim(),
+            tiktok: document.getElementById("socialTiktok").value.trim(),
+            facebook: document.getElementById("socialFacebook").value.trim()
+          };
+          pushCloudData();
+          showToast("Contact Us social links saved!", "success");
+        });
+      }
+
+      // Change Admin Credentials Form
+      const credsForm = document.getElementById("changeCredsForm");
+      if (credsForm) {
+        credsForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const u = document.getElementById("newAdminUser").value.trim();
+          const p = document.getElementById("newAdminPass").value;
+          const c = document.getElementById("confirmAdminPass").value;
+          if (!u || p.length < 4) {
+            showToast("Username required and password must be at least 4 characters.", "error");
+            return;
+          }
+          if (p !== c) {
+            showToast("Passwords do not match!", "error");
+            return;
+          }
+          appData.admin = { username: u, password: p };
+          pushCloudData();
+          document.getElementById("newAdminPass").value = "";
+          document.getElementById("confirmAdminPass").value = "";
+          showToast("Admin username & password updated!", "success");
+        });
+      }
+
+      // Cloud Config Form
+      const cloudForm = document.getElementById("cloudConfigForm");
+      if (cloudForm) {
+        cloudForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const url = document.getElementById("cloudApiInput").value.trim();
+          if (url && !url.startsWith("https://")) {
+            showToast("Web App URL must start with https://", "error");
+            return;
+          }
+          cloudApiUrl = url;
+          try {
+            if (url) localStorage.setItem(CLOUD_URL_KEY, url);
+            else localStorage.removeItem(CLOUD_URL_KEY);
+          } catch (err) {}
+          updateSyncBadge();
+          if (url) {
+            const ok = await pushCloudData();
+            if (ok) showToast("Connected & synced to Google Cloud!", "success");
+          } else {
+            showToast("Switched to Local Mode.", "info");
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // GLOBAL CLICK DELEGATION & STATIC LISTENERS
+    // =========================================================================
+    document.getElementById("appRoot").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === "goHome") {
+        route.view = "home";
+        render();
+      } else if (action === "openBatch") {
+        route.view = "batch";
+        route.batch = btn.dataset.batch;
+        render();
+      } else if (action === "studentOpenClass") {
+        route.view = "classUnits";
+        route.classId = btn.dataset.classId;
+        render();
+      } else if (action === "studentOpenUnit") {
+        route.view = "unitDetail";
+        route.classId = btn.dataset.classId;
+        route.unitId = btn.dataset.unitId;
+        render();
+      } else if (action === "openAdminDashboard") {
+        route.view = "adminDashboard";
+        route.editingPresetId = null;
+        render();
+      } else if (action === "adminTab") {
+        route.adminTab = btn.dataset.tab;
+        render();
+      } else if (action === "adminOpenClass") {
+        route.view = "adminClassEditor";
+        route.classId = btn.dataset.classId;
+        const cls = CLASSES.find((c) => c.id === route.classId);
+        const firstUnit = cls ? SYLLABUS[cls.subject][0] : null;
+        route.expandedUnitId = firstUnit ? firstUnit.id : null;
+        route.editingPresetId = null;
+        render();
+      } else if (action === "toggleAdminUnit") {
+        const uid = btn.dataset.unitId;
+        route.expandedUnitId = route.expandedUnitId === uid ? null : uid;
+        route.editingPresetId = null;
+        render();
+      } else if (action === "newPresetForm") {
+        route.expandedUnitId = btn.dataset.unitId;
+        route.editingPresetId = null;
+        render();
+        setTimeout(() => {
+          const t = document.getElementById("presetTitleInput");
+          if (t) t.focus();
+        }, 60);
+      } else if (action === "editPreset") {
+        route.expandedUnitId = btn.dataset.unitId;
+        route.editingPresetId = btn.dataset.presetId;
+        render();
+      } else if (action === "saveAndAddAnother") {
+        saveCurrentPresetForm(true);
+      } else if (action === "deletePreset") {
+        const cId = btn.dataset.classId;
+        const uId = btn.dataset.unitId;
+        const pId = btn.dataset.presetId;
+        openConfirmModal("Are you sure you want to delete this recording & tute preset?", () => {
+          const key = cId + "__" + uId;
+          appData.lessons[key] = (appData.lessons[key] || []).filter((p) => p.id !== pId);
+          if (route.editingPresetId === pId) route.editingPresetId = null;
+          pushCloudData();
+          showToast("Preset deleted.", "info");
+          render();
+        });
+      } else if (action === "adminLogout") {
+        isAdminLoggedIn = false;
+        route.view = "home";
+        showToast("Logged out of Admin Panel.", "info");
+        render();
+      } else if (action === "exportBackup") {
+        const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "mind_spark_backup.json";
+        a.click();
+        showToast("Backup JSON downloaded!", "success");
+      }
+    });
+
+    document.getElementById("navBrandBtn").addEventListener("click", () => {
+      route.view = "home";
+      render();
+    });
+
+    document.getElementById("topAdminBtn").addEventListener("click", () => {
+      if (isAdminLoggedIn) {
+        route.view = route.view.startsWith("admin") ? "home" : "adminDashboard";
+        render();
+      } else {
+        openLoginModal();
+      }
+    });
+
+    document.getElementById("refreshCloudBtn").addEventListener("click", () => {
+      fetchCloudData(false);
+    });
+
+    document.getElementById("closeLoginModalBtn").addEventListener("click", closeLoginModal);
+    document.getElementById("adminLoginModal").addEventListener("click", (e) => {
+      if (e.target.id === "adminLoginModal") closeLoginModal();
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("loginUsername").value.trim();
+      const p = document.getElementById("loginPassword").value;
+      const errBox = document.getElementById("loginErrorBox");
+
+      if (u === appData.admin.username && p === appData.admin.password) {
+        isAdminLoggedIn = true;
+        closeLoginModal();
+        route.view = "adminDashboard";
+        route.adminTab = "classes";
+        showToast("Welcome back, Admin!", "success");
+        render();
+      } else {
+        errBox.textContent = "Invalid username or password. Please try again.";
+        errBox.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirmModal);
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      const cb = pendingConfirmCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    loadLocalData();
+    render();
+    if (cloudApiUrl) {
+      fetchCloudData(true);
+    }
+  </script>
+</body>
+</html>
