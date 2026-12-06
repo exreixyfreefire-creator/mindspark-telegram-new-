@@ -194,14 +194,99 @@
     </div>
   </div>
 
-  <!-- CONFIRM DELETE MODAL -->
+  <!-- CONFIRM ACTION MODAL -->
   <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
     <div class="glass-panel w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-slate-700/80 view-enter">
-      <h3 class="text-base font-bold text-white mb-2">Delete Preset?</h3>
-      <p id="confirmModalMsg" class="text-sm text-slate-300 mb-5">Are you sure you want to remove this recording &amp; tute preset?</p>
+      <h3 id="confirmModalTitle" class="text-base font-bold text-white mb-2">Confirm Action</h3>
+      <p id="confirmModalMsg" class="text-sm text-slate-300 mb-5">Are you sure you want to continue?</p>
       <div class="flex items-center justify-end gap-2.5">
         <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Cancel</button>
-        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Delete</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT UNIT MODAL (With Auto-Renumbering Position Selector) -->
+  <div id="unitModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-700/80 view-enter">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="unitModalTitle" class="text-base font-extrabold text-white">Add / Insert New Unit</h3>
+        <button id="closeUnitModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="unitModalForm" class="space-y-4">
+        <div id="unitPosGroup">
+          <label for="unitPosSelect" class="block text-xs font-bold text-sky-300 mb-1.5">Insert Position (මැදින් දැම්මොත් පහළ අංක ඔටෝම +1 වෙනවා)</label>
+          <select id="unitPosSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white"></select>
+        </div>
+        <div>
+          <label for="unitEnInput" class="block text-xs font-bold text-slate-300 mb-1.5">Unit Name (English / Main Title)</label>
+          <input id="unitEnInput" type="text" required placeholder="e.g. Structure and Bonding" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label for="unitSiInput" class="block text-xs font-bold text-slate-300 mb-1.5">Unit Subtitle (සිංහල නම — Optional)</label>
+          <input id="unitSiInput" type="text" placeholder="උදා: ව්‍යුහය හා බන්ධන" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button id="cancelUnitModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Cancel</button>
+          <button id="saveUnitModalBtn" type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition">Save Unit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD WHOLE TUTE MODAL (Applies 1 Tute Link to ALL Recordings in a Unit) -->
+  <div id="wholeTuteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-6 shadow-2xl border border-emerald-500/40 view-enter">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-emerald-300">Add Whole Tute to Unit</h3>
+          <p id="wholeTuteSubtitle" class="text-xs text-slate-400 mt-0.5">Applies this Tute link to every recording in this unit.</p>
+        </div>
+        <button id="closeWholeTuteBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="wholeTuteForm" class="space-y-4">
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+          <span class="text-xs font-semibold text-slate-300">Upload PDF directly to Drive:</span>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 cursor-pointer transition">
+            <span id="wholeTuteUploadText">Upload Tute</span>
+            <input id="wholeTuteFileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" class="hidden" />
+          </label>
+        </div>
+        <div>
+          <label for="wholeTuteUrlInput" class="block text-xs font-bold text-slate-300 mb-1.5">Google Drive Tute Link</label>
+          <input id="wholeTuteUrlInput" type="url" required placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label for="wholeTuteNameInput" class="block text-xs font-bold text-slate-300 mb-1.5">Tute Name (Optional)</label>
+          <input id="wholeTuteNameInput" type="text" placeholder="e.g. Unit 01 Complete Tute.pdf" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-1">
+          <button id="cancelWholeTuteBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Apply to All Recordings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SYNC TO TARGET CLASS PICKER MODAL (When multiple targets exist) -->
+  <div id="syncTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-6 shadow-2xl border border-blue-500/40 view-enter">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-blue-300">Sync Unit to Another Class</h3>
+          <p id="syncTargetSubtitle" class="text-xs text-slate-400 mt-0.5">Select the target class to copy all recordings &amp; tutes of this unit.</p>
+        </div>
+        <button id="closeSyncTargetBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="syncTargetList" class="space-y-2.5 my-4"></div>
+      <div class="flex justify-end">
+        <button id="cancelSyncTargetBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Close</button>
       </div>
     </div>
   </div>
@@ -211,8 +296,8 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION — Paste your Google Apps Script Web App URL here once deployed
-    // so EVERY student device automatically syncs live from your Google Sheet!
+    // CONFIGURATION — Pre-connected to your Live Google Apps Script Web App URL!
+    // All existing uploaded links & data are preserved automatically.
     // =========================================================================
     const DEFAULT_CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbxVJwdvAOSahWSMlOcJjVgA-JG_yRVgHRaiY0fZap95ijGM2f7uYXmM6qjZ9ckUboDYNg/exec";
     const STORAGE_KEY = "mind_spark_edu_hub_v1";
@@ -283,6 +368,7 @@
 
     // =========================================================================
     // CLASSES DEFINITION (Exact Batches, Teachers, Subjects & Order)
+    // Existing IDs are NEVER altered so 100% of uploaded Cloud links stay intact!
     // =========================================================================
     const CLASSES = [
       // 2026 Theory
@@ -297,7 +383,10 @@
       { id: "chem_2027_rev",    batch: "2027", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake",  title: "Amila Dasanayake Chemistry 2027 Revision" },
       { id: "phy_2027_rev",     batch: "2027", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",   title: "Anuradha Perera Physics 2027 Revision" },
       { id: "bio_2027_rev",     batch: "2027", type: "Revision", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "Sashanka Dhanujaya Biology 2027 Revision" },
-      { id: "maths_2027_rev",   batch: "2027", type: "Revision", subject: "maths",     teacher: "Ruwan Darshana",    title: "Ruwan Darshana Com.Maths 2027 Revision" }
+      { id: "maths_2027_rev",   batch: "2027", type: "Revision", subject: "maths",     teacher: "Ruwan Darshana",    title: "Ruwan Darshana Com.Maths 2027 Revision" },
+      // 2028 Theory (2028 Revision is Not Started Yet)
+      { id: "chem_2028_theory", batch: "2028", type: "Theory", subject: "chemistry", teacher: "Amila Dasanayake", title: "Amila Dasanayake Chemistry 2028 Theory" },
+      { id: "phy_2028_theory",  batch: "2028", type: "Theory", subject: "physics",   teacher: "Anuradha Perera",  title: "Anuradha Perera Physics 2028 Theory" }
     ];
 
     // =========================================================================
@@ -305,7 +394,6 @@
     // =========================================================================
     function getSubjectArt(subject) {
       if (subject === "chemistry") {
-        // Erlenmeyer flask, bubbles & benzene ring
         return `<svg width="160" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M58 18H92M65 18V46L40 94C37 100 41 107 48 107H102C109 107 113 100 110 94L85 46V18" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M49 78H101" stroke="currentColor" stroke-width="4" stroke-dasharray="6 5"/>
@@ -317,7 +405,6 @@
         </svg>`;
       }
       if (subject === "physics") {
-        // Orbital atom, sine wave & prism rays
         return `<svg width="160" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="75" cy="60" rx="46" ry="18" transform="rotate(30 75 60)" stroke="currentColor" stroke-width="4"/>
           <ellipse cx="75" cy="60" rx="46" ry="18" transform="rotate(-30 75 60)" stroke="currentColor" stroke-width="4"/>
@@ -329,7 +416,6 @@
         </svg>`;
       }
       if (subject === "biology") {
-        // DNA double helix, leaf & cell
         return `<svg width="160" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M42 15C74 28 74 48 42 60C10 72 10 92 42 105" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
           <path d="M74 15C42 28 42 48 74 60C106 72 106 92 74 105" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
@@ -341,7 +427,6 @@
           <path d="M122 96C136 74 148 52 162 28" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
         </svg>`;
       }
-      // Com.Maths — Integral, Sigma, Pi & Coordinate Parabola
       return `<svg width="165" height="110" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M46 98C36 98 34 86 40 60C46 34 44 22 34 22" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
         <path d="M98 24H66L84 60L66 96H98" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -370,7 +455,7 @@
     }
 
     // =========================================================================
-    // DEFAULT STATE WITH TOOL-VERIFIED SAMPLE EDUCATIONAL PRESETS
+    // DEFAULT STATE
     // =========================================================================
     function createDefaultData() {
       return {
@@ -385,7 +470,7 @@
           tiktok: "https://www.tiktok.com/@januzzprojects",
           facebook: "https://www.facebook.com/"
         },
-        // Keyed by `${classId}__${unitId}` -> Array of { id, title, youtubeUrl, tuteUrl, tuteName, createdAt }
+        customUnits: {},
         lessons: {
           "chem_2026_theory__chem_01": [
             {
@@ -418,6 +503,9 @@
     let isAdminLoggedIn = false;
     let cloudApiUrl = DEFAULT_CLOUD_API_URL;
     let pendingConfirmCallback = null;
+    let unitModalState = { mode: "add", classId: null, unitId: null };
+    let wholeTuteState = { classId: null, unitId: null };
+    let syncModalState = { classId: null, unitId: null };
 
     let route = {
       view: "home", // home | batch | classUnits | unitDetail | adminDashboard | adminClassEditor
@@ -429,14 +517,115 @@
       editingPresetId: null
     };
 
-    function getCloudUrl() {
-      if (DEFAULT_CLOUD_API_URL && DEFAULT_CLOUD_API_URL.startsWith("https://")) {
-        return DEFAULT_CLOUD_API_URL;
+    // Dynamic Units Helper (preserves original unit IDs so existing Cloud links NEVER break)
+    function getClassUnits(cls) {
+      if (!cls) return [];
+      if (appData.customUnits && Array.isArray(appData.customUnits[cls.id]) && appData.customUnits[cls.id].length > 0) {
+        return appData.customUnits[cls.id];
       }
+      return (SYLLABUS[cls.subject] || []).map((u) => ({ ...u }));
+    }
+
+    function ensureCustomUnitsForClass(cls) {
+      if (!appData.customUnits) appData.customUnits = {};
+      if (!Array.isArray(appData.customUnits[cls.id]) || appData.customUnits[cls.id].length === 0) {
+        appData.customUnits[cls.id] = (SYLLABUS[cls.subject] || []).map((u) => ({ ...u }));
+      }
+      return appData.customUnits[cls.id];
+    }
+
+    function renumberUnits(units) {
+      return units.map((u, idx) => ({
+        ...u,
+        num: "Unit " + String(idx + 1).padStart(2, "0")
+      }));
+    }
+
+    // Returns direct Theory <-> Revision pair if available in same batch & subject, else other same-subject classes
+    function getDirectPairedClass(cls) {
+      if (!cls) return null;
+      const oppositeType = cls.type === "Theory" ? "Revision" : "Theory";
+      return CLASSES.find((c) => c.batch === cls.batch && c.subject === cls.subject && c.type === oppositeType) || null;
+    }
+
+    function getSameSubjectTargetClasses(cls) {
+      if (!cls) return [];
+      return CLASSES.filter((c) => c.subject === cls.subject && c.id !== cls.id);
+    }
+
+    function syncUnitToTargetClass(sourceClassId, unitId, targetClassId) {
+      const srcCls = CLASSES.find((c) => c.id === sourceClassId);
+      const tgtCls = CLASSES.find((c) => c.id === targetClassId);
+      if (!srcCls || !tgtCls) return;
+
+      const srcUnits = getClassUnits(srcCls);
+      const srcIdx = srcUnits.findIndex((u) => u.id === unitId);
+      const srcUnit = srcUnits[srcIdx];
+      if (!srcUnit) return;
+
+      // Ensure target class has matching unit (if it's a custom unit, insert at same position and renumber!)
+      let tgtUnits = getClassUnits(tgtCls);
+      let tgtUnit = tgtUnits.find((u) => u.id === srcUnit.id);
+      if (!tgtUnit) {
+        tgtUnits = ensureCustomUnitsForClass(tgtCls);
+        const insertAt = Math.min(srcIdx, tgtUnits.length);
+        tgtUnit = { ...srcUnit };
+        tgtUnits.splice(insertAt, 0, tgtUnit);
+        appData.customUnits[tgtCls.id] = renumberUnits(tgtUnits);
+      }
+
+      const srcPresets = getUnitPresets(sourceClassId, unitId);
+      if (srcPresets.length === 0) {
+        showToast("No recordings in this unit yet to sync.", "info");
+        return;
+      }
+
+      const tgtKey = targetClassId + "__" + tgtUnit.id;
+      if (!Array.isArray(appData.lessons[tgtKey])) appData.lessons[tgtKey] = [];
+
+      let addedCount = 0;
+      let updatedCount = 0;
+
+      srcPresets.forEach((sp) => {
+        const existingIdx = appData.lessons[tgtKey].findIndex(
+          (tp) => (tp.youtubeUrl && sp.youtubeUrl && tp.youtubeUrl.trim() === sp.youtubeUrl.trim()) ||
+                  (tp.title.trim().toLowerCase() === sp.title.trim().toLowerCase())
+        );
+        if (existingIdx !== -1) {
+          appData.lessons[tgtKey][existingIdx] = {
+            ...appData.lessons[tgtKey][existingIdx],
+            title: sp.title,
+            youtubeUrl: sp.youtubeUrl,
+            tuteUrl: sp.tuteUrl,
+            tuteName: sp.tuteName
+          };
+          updatedCount++;
+        } else {
+          appData.lessons[tgtKey].push({
+            id: "sync_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            title: sp.title,
+            youtubeUrl: sp.youtubeUrl,
+            tuteUrl: sp.tuteUrl,
+            tuteName: sp.tuteName,
+            createdAt: Date.now()
+          });
+          addedCount++;
+        }
+      });
+
+      pushCloudData();
+      showToast(`Synced to ${tgtCls.batch} ${tgtCls.type} (${tgtUnit.num}): ${addedCount} added, ${updatedCount} updated!`, "success");
+      render();
+    }
+
+    function getCloudUrl() {
       try {
         const saved = localStorage.getItem(CLOUD_URL_KEY);
         if (saved && saved.startsWith("https://")) return saved;
       } catch (e) {}
+      if (DEFAULT_CLOUD_API_URL && DEFAULT_CLOUD_API_URL.startsWith("https://")) {
+        return DEFAULT_CLOUD_API_URL;
+      }
       return "";
     }
 
@@ -447,7 +636,8 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.lessons && parsed.social && parsed.admin) {
-            appData = parsed;
+            appData = Object.assign(createDefaultData(), parsed);
+            if (!appData.customUnits) appData.customUnits = {};
           }
         }
       } catch (e) {}
@@ -498,14 +688,15 @@
         const json = await res.json();
         if (json && json.status === "ok" && json.data) {
           appData = Object.assign(createDefaultData(), json.data);
+          if (!appData.customUnits) appData.customUnits = {};
           saveLocalData();
           updateSyncBadge();
           render();
           if (!silent) showToast("Cloud data synced live!", "success");
           return true;
         }
-        updateSyncBadge("error");
-        if (!silent) showToast("Could not read Cloud database.", "error");
+        updateSyncBadge();
+        if (!silent) showToast("Connected to Cloud (no prior sheet data yet).", "info");
         return false;
       } catch (err) {
         updateSyncBadge("error");
@@ -519,7 +710,6 @@
       if (!cloudApiUrl || !cloudApiUrl.startsWith("https://")) return true;
       updateSyncBadge("syncing");
       try {
-        // Use text/plain to avoid CORS preflight with Google Apps Script Web Apps
         const res = await fetch(cloudApiUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -647,11 +837,13 @@
         el.style.opacity = "0";
         el.style.transition = "opacity 0.25s ease";
         setTimeout(() => el.remove(), 260);
-      }, 3200);
+      }, 3400);
     }
 
-    function openConfirmModal(message, onConfirm) {
+    function openConfirmModal(message, onConfirm, title = "Confirm Action", okLabel = "Confirm") {
+      document.getElementById("confirmModalTitle").textContent = title;
       document.getElementById("confirmModalMsg").textContent = message;
+      document.getElementById("confirmOkBtn").textContent = okLabel;
       pendingConfirmCallback = onConfirm;
       const modal = document.getElementById("confirmModal");
       modal.classList.remove("hidden");
@@ -677,6 +869,113 @@
 
     function closeLoginModal() {
       const modal = document.getElementById("adminLoginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openUnitModal(mode, classId, unitId = null) {
+      const cls = CLASSES.find((c) => c.id === classId);
+      if (!cls) return;
+      const units = getClassUnits(cls);
+      unitModalState = { mode, classId, unitId };
+
+      const titleEl = document.getElementById("unitModalTitle");
+      const posGroup = document.getElementById("unitPosGroup");
+      const posSelect = document.getElementById("unitPosSelect");
+      const enInput = document.getElementById("unitEnInput");
+      const siInput = document.getElementById("unitSiInput");
+
+      if (mode === "edit" && unitId) {
+        const u = units.find((item) => item.id === unitId);
+        if (!u) return;
+        titleEl.textContent = `Edit Unit Name (${u.num})`;
+        posGroup.classList.add("hidden");
+        enInput.value = u.en || "";
+        siInput.value = u.si || "";
+      } else {
+        titleEl.textContent = "Add / Insert New Unit";
+        posGroup.classList.remove("hidden");
+        let opts = "";
+        for (let i = 0; i <= units.length; i++) {
+          const numStr = "Unit " + String(i + 1).padStart(2, "0");
+          const hint = i < units.length
+            ? `${numStr} — Insert before "${units[i].en}" (shifts old ${units[i].num} → Unit ${String(i + 2).padStart(2, "0")})`
+            : `${numStr} — Add at End`;
+          opts += `<option value="${i}">${escapeHtml(hint)}</option>`;
+        }
+        posSelect.innerHTML = opts;
+        posSelect.value = String(units.length);
+        enInput.value = "";
+        siInput.value = "";
+      }
+
+      const modal = document.getElementById("unitModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => enInput.focus(), 60);
+    }
+
+    function closeUnitModal() {
+      const modal = document.getElementById("unitModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openWholeTuteModal(classId, unitId) {
+      const cls = CLASSES.find((c) => c.id === classId);
+      const unit = cls ? getClassUnits(cls).find((u) => u.id === unitId) : null;
+      if (!cls || !unit) return;
+      const presets = getUnitPresets(classId, unitId);
+      wholeTuteState = { classId, unitId };
+
+      document.getElementById("wholeTuteSubtitle").textContent =
+        `${unit.num} — ${unit.en} (${presets.length} ${presets.length === 1 ? "recording" : "recordings"} will receive this Tute link)`;
+      document.getElementById("wholeTuteUrlInput").value = "";
+      document.getElementById("wholeTuteNameInput").value = "";
+      document.getElementById("wholeTuteUploadText").textContent = "Upload Tute";
+
+      const modal = document.getElementById("wholeTuteModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => document.getElementById("wholeTuteUrlInput").focus(), 60);
+    }
+
+    function closeWholeTuteModal() {
+      const modal = document.getElementById("wholeTuteModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openSyncTargetModal(classId, unitId) {
+      const cls = CLASSES.find((c) => c.id === classId);
+      const unit = cls ? getClassUnits(cls).find((u) => u.id === unitId) : null;
+      if (!cls || !unit) return;
+      const targets = getSameSubjectTargetClasses(cls);
+      syncModalState = { classId, unitId };
+
+      document.getElementById("syncTargetSubtitle").textContent =
+        `Copy all recordings & tutes of "${unit.num} — ${unit.en}" into:`;
+
+      const listEl = document.getElementById("syncTargetList");
+      if (targets.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-400 p-3 rounded-xl bg-slate-900 border border-slate-800">No other ${escapeHtml(cls.subject)} class exists yet to sync with.</div>`;
+      } else {
+        listEl.innerHTML = targets.map((t) => `
+          <button type="button" data-sync-target="${t.id}"
+            class="w-full text-left px-4 py-3 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-sm font-bold text-white flex items-center justify-between transition">
+            <span>${escapeHtml(t.title)}</span>
+            <span class="text-xs text-blue-300">Sync →</span>
+          </button>
+        `).join("");
+      }
+
+      const modal = document.getElementById("syncTargetModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSyncTargetModal() {
+      const modal = document.getElementById("syncTargetModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
@@ -726,8 +1025,20 @@
       `;
     }
 
+    function renderNotStartedCard(label) {
+      return `
+        <div class="glass-panel rounded-2xl p-6 border border-dashed border-slate-700/90 text-center">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 border border-amber-400/35 text-amber-300 mb-2">
+            Not Started Yet
+          </span>
+          <p class="text-sm font-bold text-slate-200">${escapeHtml(label)}</p>
+          <p class="text-xs text-slate-400 mt-1">2028 Revision classes have not started yet. Stay tuned!</p>
+        </div>
+      `;
+    }
+
     // =========================================================================
-    // VIEWS RENDERERS
+    // VIEWS RENDERERS (Normal Site remains clean & identical + 2028 button)
     // =========================================================================
     function renderHomeView() {
       const s = appData.social || {};
@@ -756,15 +1067,15 @@
             Study With Us
           </p>
 
-          <!-- Batch Buttons -->
-          <div class="mt-9 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Batch Buttons (2026, 2027, 2028) -->
+          <div class="mt-9 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
             <button type="button" data-action="openBatch" data-batch="2026"
               class="group relative overflow-hidden rounded-2xl p-6 text-left bg-gradient-to-br from-sky-500/20 via-indigo-500/20 to-purple-600/25 border border-sky-400/40 hover:border-sky-300 shadow-xl shadow-sky-900/30 hover:-translate-y-1 transition duration-200">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-400 text-slate-950">A/L 2026</span>
-                <svg class="w-6 h-6 text-sky-300 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg class="w-5 h-5 text-sky-300 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <div class="text-xl sm:text-2xl font-extrabold text-white leading-snug">2026 Recordings + Tutes</div>
+              <div class="text-lg sm:text-xl font-extrabold text-white leading-snug">2026 Recordings + Tutes</div>
               <p class="text-xs text-slate-300 mt-1.5">Theory &amp; Revision — Chemistry, Physics, Biology</p>
             </button>
 
@@ -772,10 +1083,20 @@
               class="group relative overflow-hidden rounded-2xl p-6 text-left bg-gradient-to-br from-emerald-500/20 via-teal-500/20 to-amber-500/20 border border-emerald-400/40 hover:border-emerald-300 shadow-xl shadow-emerald-900/30 hover:-translate-y-1 transition duration-200">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-400 text-slate-950">A/L 2027</span>
-                <svg class="w-6 h-6 text-emerald-300 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg class="w-5 h-5 text-emerald-300 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </div>
-              <div class="text-xl sm:text-2xl font-extrabold text-white leading-snug">2027 Recordings + Tutes</div>
+              <div class="text-lg sm:text-xl font-extrabold text-white leading-snug">2027 Recordings + Tutes</div>
               <p class="text-xs text-slate-300 mt-1.5">Revision — Chemistry, Physics, Biology, Com.Maths</p>
+            </button>
+
+            <button type="button" data-action="openBatch" data-batch="2028"
+              class="group relative overflow-hidden rounded-2xl p-6 text-left bg-gradient-to-br from-amber-500/20 via-purple-500/20 to-pink-500/20 border border-amber-400/40 hover:border-amber-300 shadow-xl shadow-purple-900/30 hover:-translate-y-1 transition duration-200">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950">A/L 2028</span>
+                <svg class="w-5 h-5 text-amber-300 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <div class="text-lg sm:text-xl font-extrabold text-white leading-snug">2028 Theory &amp; Revision</div>
+              <p class="text-xs text-slate-300 mt-1.5">Theory — Chemistry, Physics (Revision: Not Started)</p>
             </button>
           </div>
         </section>
@@ -830,7 +1151,7 @@
               Back to Home
             </button>
             <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-sky-500/15 border border-sky-400/35 text-sky-300">
-              ${batch} Recordings + Tutes
+              ${batch === "2028" ? "2028 Theory & Revision" : batch + " Recordings + Tutes"}
             </span>
           </div>
 
@@ -852,9 +1173,11 @@
 
           <div>
             <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3 pl-1">Revision Classes (${batch})</h2>
-            <div class="space-y-4">
-              ${revClasses.map((c) => renderClassButton(c, false)).join("")}
-            </div>
+            ${revClasses.length > 0 ? `
+              <div class="space-y-4">
+                ${revClasses.map((c) => renderClassButton(c, false)).join("")}
+              </div>
+            ` : renderNotStartedCard(`${batch} Revision Classes`)}
           </div>
         </section>
       `;
@@ -863,7 +1186,7 @@
     function renderClassUnitsView() {
       const cls = CLASSES.find((c) => c.id === route.classId);
       if (!cls) return renderHomeView();
-      const units = SYLLABUS[cls.subject] || [];
+      const units = getClassUnits(cls);
       const themeClass = getSubjectThemeClass(cls.subject);
 
       return `
@@ -922,7 +1245,7 @@
     function renderUnitDetailView() {
       const cls = CLASSES.find((c) => c.id === route.classId);
       if (!cls) return renderHomeView();
-      const unit = (SYLLABUS[cls.subject] || []).find((u) => u.id === route.unitId);
+      const unit = getClassUnits(cls).find((u) => u.id === route.unitId);
       if (!unit) return renderClassUnitsView();
       const presets = getUnitPresets(cls.id, unit.id);
 
@@ -1031,6 +1354,7 @@
       const theory2026 = CLASSES.filter((c) => c.batch === "2026" && c.type === "Theory");
       const rev2026 = CLASSES.filter((c) => c.batch === "2026" && c.type === "Revision");
       const rev2027 = CLASSES.filter((c) => c.batch === "2027");
+      const theory2028 = CLASSES.filter((c) => c.batch === "2028" && c.type === "Theory");
       const s = appData.social || {};
 
       return `
@@ -1056,7 +1380,7 @@
           <div class="flex flex-wrap gap-2 mb-6">
             <button type="button" data-action="adminTab" data-tab="classes"
               class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${route.adminTab === 'classes' ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700'}">
-              2026 &amp; 2027 Classes
+              2026, 2027 &amp; 2028 Classes
             </button>
             <button type="button" data-action="adminTab" data-tab="social"
               class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${route.adminTab === 'social' ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 border border-slate-700'}">
@@ -1093,6 +1417,20 @@
                 <div class="space-y-3.5">
                   ${rev2027.map((c) => renderClassButton(c, true)).join("")}
                 </div>
+              </div>
+
+              <div class="w-full h-px bg-gradient-to-r from-transparent via-slate-600/80 to-transparent"></div>
+
+              <div>
+                <h2 class="text-sm font-black uppercase tracking-wider text-amber-300 mb-3">2028 Theory Classes</h2>
+                <div class="space-y-3.5">
+                  ${theory2028.map((c) => renderClassButton(c, true)).join("")}
+                </div>
+              </div>
+
+              <div>
+                <h2 class="text-sm font-black uppercase tracking-wider text-slate-400 mb-3">2028 Revision Classes</h2>
+                ${renderNotStartedCard("2028 Revision Classes")}
               </div>
             </div>
           ` : ""}
@@ -1150,10 +1488,10 @@
                 </form>
               </div>
 
-              <!-- 100% Free Cloud Sync + Google Drive Auto-Upload -->
+              <!-- Cloud Sync + Export & Import JSON Backup -->
               <div class="glass-panel rounded-2xl p-6 border border-slate-700/80">
-                <h2 class="text-base font-extrabold text-white mb-1">Free Real-Time Cloud Sync &amp; Google Drive Upload</h2>
-                <p class="text-xs text-slate-400 mb-4">Connect your free Google Apps Script Web App URL (included in <code class="text-sky-300">google-apps-script/Code.gs</code>) so all devices see updates instantly &amp; Tutes auto-upload to Google Drive.</p>
+                <h2 class="text-base font-extrabold text-white mb-1">Cloud Sync &amp; JSON Backup</h2>
+                <p class="text-xs text-slate-400 mb-4">Your Google Apps Script Web App URL is pre-connected. Export or restore a full JSON backup anytime.</p>
                 <form id="cloudConfigForm" class="space-y-3.5">
                   <div>
                     <label class="block text-xs font-bold text-slate-300 mb-1">Google Apps Script Web App URL</label>
@@ -1166,10 +1504,14 @@
                     <button type="button" data-action="exportBackup" class="px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
                       Export JSON Backup
                     </button>
+                    <label class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 cursor-pointer transition">
+                      <span>Import JSON Backup</span>
+                      <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+                    </label>
                   </div>
                 </form>
                 <div class="mt-4 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-                  <strong class="text-amber-300">Tip (GitHub Pages):</strong> Deploy කරනකොට <code class="text-slate-200">index.html</code> ඇතුලේ තියෙන <code class="text-sky-300">DEFAULT_CLOUD_API_URL</code> එකටත් මේ Web App URL එකම paste කරලා push කරන්න. එතකොට ඕනෑම ඩිවයිස් එකකින් එන ළමයෙක්ට ඔයා දාන දේවල් එවෙලෙම පේනවා!
+                  <strong class="text-emerald-300">Cloud Live Connected:</strong> ඔයා දැනටමත් upload කරපු හැම ලින්ක් එකක්ම Google Sheet එකෙන් auto load වෙනවා. Import JSON Backup එකෙන් ඕනෑම වෙලාවක පරණ backup එකක් 1 click එකෙන් restore කරන්න පුළුවන්.
                 </div>
               </div>
             </div>
@@ -1179,13 +1521,20 @@
     }
 
     // =========================================================================
-    // ADMIN CLASS SYLLABUS EDITOR VIEW
+    // ADMIN CLASS SYLLABUS EDITOR VIEW (With Insert Unit + Auto-Renumber,
+    // Edit Unit Name, Blue Sync Button & Green Add Whole Tute Button!)
     // =========================================================================
     function renderAdminClassEditorView() {
       const cls = CLASSES.find((c) => c.id === route.classId);
       if (!cls) return renderAdminDashboardView();
-      const units = SYLLABUS[cls.subject] || [];
+      const units = getClassUnits(cls);
       const themeClass = getSubjectThemeClass(cls.subject);
+      const directPair = getDirectPairedClass(cls);
+      const otherTargets = getSameSubjectTargetClasses(cls);
+
+      const blueBtnLabel = directPair
+        ? `Add also to ${directPair.batch} ${directPair.type}`
+        : (otherTargets.length > 0 ? `Add also to Other ${getSubjectBadgeMeta(cls.subject).label} Class` : "Add also to Paired Class");
 
       return `
         <section class="view-enter max-w-4xl mx-auto">
@@ -1199,14 +1548,18 @@
                 Normal Site
               </button>
             </div>
-            <span class="text-xs font-semibold text-slate-400">${units.length} Official A/L Units</span>
+            <button type="button" data-action="openAddUnitModal" data-class-id="${cls.id}"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white shadow-lg shadow-sky-500/25 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              Add / Insert New Unit
+            </button>
           </div>
 
           <!-- Class Header Banner -->
           <div class="subject-btn ${themeClass} rounded-2xl p-5 sm:p-6 mb-7">
             <div class="relative z-10 pr-16">
               <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/20 mb-1.5">
-                Admin Syllabus Editor
+                Admin Syllabus Editor &bull; ${units.length} Units
               </span>
               <h1 class="text-xl sm:text-2xl font-black">${escapeHtml(cls.title)}</h1>
             </div>
@@ -1224,9 +1577,9 @@
 
               return `
                 <div class="glass-panel rounded-2xl border ${isOpen ? 'border-sky-400/60 shadow-lg shadow-sky-950/40' : 'border-slate-800'} overflow-hidden transition">
-                  <button type="button" data-action="toggleAdminUnit" data-unit-id="${u.id}"
-                    class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 hover:bg-slate-800/60 transition">
-                    <div class="flex items-center gap-3 min-w-0">
+                  <div class="flex items-center justify-between gap-2 p-4 sm:p-5 hover:bg-slate-800/50 transition">
+                    <button type="button" data-action="toggleAdminUnit" data-unit-id="${u.id}"
+                      class="flex-1 text-left flex items-center gap-3 min-w-0 focus:outline-none">
                       <span class="shrink-0 w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-extrabold text-sky-400">
                         ${String(idx + 1).padStart(2, "0")}
                       </span>
@@ -1234,17 +1587,43 @@
                         <div class="text-sm sm:text-base font-bold text-white truncate">${escapeHtml(u.num)} — ${escapeHtml(u.en)}</div>
                         <div class="text-xs text-slate-400 truncate">${escapeHtml(u.si)}</div>
                       </div>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-2.5">
+                    </button>
+
+                    <div class="shrink-0 flex items-center gap-1.5 sm:gap-2">
+                      <button type="button" data-action="openEditUnitModal" data-class-id="${cls.id}" data-unit-id="${u.id}" title="Edit Unit Name"
+                        class="p-2 rounded-lg bg-slate-800/90 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-400/50 text-slate-300 hover:text-sky-300 transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <button type="button" data-action="deleteUnit" data-class-id="${cls.id}" data-unit-id="${u.id}" title="Delete Unit"
+                        class="p-2 rounded-lg bg-slate-800/90 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400/50 text-slate-400 hover:text-rose-300 transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                      </button>
                       <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${presets.length > 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
-                        ${presets.length} ${presets.length === 1 ? "Preset" : "Presets"}
+                        ${presets.length}
                       </span>
-                      <svg class="w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180 text-sky-400' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+                      <button type="button" data-action="toggleAdminUnit" data-unit-id="${u.id}" class="p-1 text-slate-400 hover:text-white">
+                        <svg class="w-4 h-4 transition-transform ${isOpen ? 'rotate-180 text-sky-400' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
                     </div>
-                  </button>
+                  </div>
 
                   ${isOpen ? `
-                    <div class="p-4 sm:p-6 pt-2 border-t border-slate-800/90 bg-slate-950/45 space-y-5">
+                    <div class="p-4 sm:p-6 pt-3 border-t border-slate-800/90 bg-slate-950/45 space-y-5">
+                      <!-- UNIT TOP QUICK ACTION BAR: BLUE SYNC BUTTON + GREEN ADD WHOLE TUTE BUTTON -->
+                      <div class="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <button type="button" data-action="syncUnitAction" data-class-id="${cls.id}" data-unit-id="${u.id}"
+                          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/25 transition">
+                          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                          <span>${escapeHtml(blueBtnLabel)}</span>
+                        </button>
+
+                        <button type="button" data-action="openWholeTuteModal" data-class-id="${cls.id}" data-unit-id="${u.id}"
+                          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/25 transition">
+                          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                          <span>Add Whole Tute</span>
+                        </button>
+                      </div>
+
                       <!-- Existing Presets List -->
                       ${presets.length > 0 ? `
                         <div class="space-y-3">
@@ -1340,7 +1719,7 @@
     }
 
     // =========================================================================
-    // MAIN RENDER & EVENT DELEGATION
+    // MAIN RENDER & DYNAMIC LISTENERS
     // =========================================================================
     function render() {
       const root = document.getElementById("appRoot");
@@ -1363,7 +1742,6 @@
       }
 
       attachDynamicFormListeners();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function saveCurrentPresetForm(keepFormCleanForNext = false) {
@@ -1420,7 +1798,6 @@
     }
 
     function attachDynamicFormListeners() {
-      // Live YouTube Thumbnail Preview while typing/pasting
       const ytInput = document.getElementById("presetYtInput");
       if (ytInput) {
         ytInput.addEventListener("input", () => {
@@ -1436,7 +1813,6 @@
         });
       }
 
-      // Preset Form Submit
       const presetForm = document.getElementById("presetForm");
       if (presetForm) {
         presetForm.addEventListener("submit", (e) => {
@@ -1445,7 +1821,6 @@
         });
       }
 
-      // Auto Upload Tute File to Google Drive
       const tuteFileInput = document.getElementById("tuteFileInput");
       if (tuteFileInput) {
         tuteFileInput.addEventListener("change", async () => {
@@ -1453,16 +1828,15 @@
           if (!file) return;
           const btnText = document.getElementById("uploadTuteBtnText");
           const cls = CLASSES.find((c) => c.id === route.classId);
-          const unit = cls ? (SYLLABUS[cls.subject] || []).find((u) => u.id === route.expandedUnitId) : null;
+          const unit = cls ? getClassUnits(cls).find((u) => u.id === route.expandedUnitId) : null;
 
           if (!cloudApiUrl) {
-            showToast("Cloud Sync not connected yet! Connect Google Apps Script in Settings for auto Drive upload, or paste a Drive link below.", "info");
+            showToast("Cloud Sync not connected! Paste your Drive link below.", "info");
             tuteFileInput.value = "";
             return;
           }
-
           if (file.size > 15 * 1024 * 1024) {
-            showToast("File is over 15MB. For large PDFs, upload to Google Drive and paste the link directly.", "error");
+            showToast("File is over 15MB. Upload to Google Drive and paste the link directly.", "error");
             tuteFileInput.value = "";
             return;
           }
@@ -1482,7 +1856,6 @@
         });
       }
 
-      // Social Links Form
       const socialForm = document.getElementById("socialLinksForm");
       if (socialForm) {
         socialForm.addEventListener("submit", (e) => {
@@ -1498,7 +1871,6 @@
         });
       }
 
-      // Change Admin Credentials Form
       const credsForm = document.getElementById("changeCredsForm");
       if (credsForm) {
         credsForm.addEventListener("submit", (e) => {
@@ -1522,7 +1894,6 @@
         });
       }
 
-      // Cloud Config Form
       const cloudForm = document.getElementById("cloudConfigForm");
       if (cloudForm) {
         cloudForm.addEventListener("submit", async (e) => {
@@ -1546,10 +1917,45 @@
           }
         });
       }
+
+      // Import JSON Backup Listener
+      const importInput = document.getElementById("importBackupInput");
+      if (importInput) {
+        importInput.addEventListener("change", () => {
+          const file = importInput.files && importInput.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || typeof parsed.lessons !== "object") {
+                showToast("Invalid Mind Spark backup JSON file.", "error");
+                return;
+              }
+              openConfirmModal(
+                `Restore backup from "${file.name}"? This will update your site & sync to Cloud.`,
+                () => {
+                  appData = Object.assign(createDefaultData(), parsed);
+                  if (!appData.customUnits) appData.customUnits = {};
+                  pushCloudData();
+                  showToast("Backup restored & synced to Cloud!", "success");
+                  render();
+                },
+                "Restore JSON Backup",
+                "Restore Now"
+              );
+            } catch (err) {
+              showToast("Could not read JSON file. Please check the file format.", "error");
+            }
+          };
+          reader.readAsText(file);
+          importInput.value = "";
+        });
+      }
     }
 
     // =========================================================================
-    // GLOBAL CLICK DELEGATION & STATIC LISTENERS
+    // GLOBAL CLICK DELEGATION & MODAL LISTENERS
     // =========================================================================
     document.getElementById("appRoot").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action]");
@@ -1559,23 +1965,28 @@
       if (action === "goHome") {
         route.view = "home";
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "openBatch") {
         route.view = "batch";
         route.batch = btn.dataset.batch;
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "studentOpenClass") {
         route.view = "classUnits";
         route.classId = btn.dataset.classId;
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "studentOpenUnit") {
         route.view = "unitDetail";
         route.classId = btn.dataset.classId;
         route.unitId = btn.dataset.unitId;
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "openAdminDashboard") {
         route.view = "adminDashboard";
         route.editingPresetId = null;
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "adminTab") {
         route.adminTab = btn.dataset.tab;
         render();
@@ -1583,15 +1994,51 @@
         route.view = "adminClassEditor";
         route.classId = btn.dataset.classId;
         const cls = CLASSES.find((c) => c.id === route.classId);
-        const firstUnit = cls ? SYLLABUS[cls.subject][0] : null;
+        const firstUnit = cls ? getClassUnits(cls)[0] : null;
         route.expandedUnitId = firstUnit ? firstUnit.id : null;
         route.editingPresetId = null;
         render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "toggleAdminUnit") {
         const uid = btn.dataset.unitId;
         route.expandedUnitId = route.expandedUnitId === uid ? null : uid;
         route.editingPresetId = null;
         render();
+      } else if (action === "openAddUnitModal") {
+        openUnitModal("add", btn.dataset.classId);
+      } else if (action === "openEditUnitModal") {
+        openUnitModal("edit", btn.dataset.classId, btn.dataset.unitId);
+      } else if (action === "deleteUnit") {
+        const cId = btn.dataset.classId;
+        const uId = btn.dataset.unitId;
+        const cls = CLASSES.find((c) => c.id === cId);
+        const unit = cls ? getClassUnits(cls).find((u) => u.id === uId) : null;
+        if (!cls || !unit) return;
+        openConfirmModal(
+          `Delete "${unit.num} — ${unit.en}"? Remaining units will automatically renumber.`,
+          () => {
+            const list = ensureCustomUnitsForClass(cls).filter((u) => u.id !== uId);
+            appData.customUnits[cls.id] = renumberUnits(list);
+            if (route.expandedUnitId === uId) route.expandedUnitId = null;
+            pushCloudData();
+            showToast("Unit removed & remaining units renumbered!", "info");
+            render();
+          },
+          "Delete Unit",
+          "Delete"
+        );
+      } else if (action === "syncUnitAction") {
+        const cId = btn.dataset.classId;
+        const uId = btn.dataset.unitId;
+        const cls = CLASSES.find((c) => c.id === cId);
+        const directPair = getDirectPairedClass(cls);
+        if (directPair) {
+          syncUnitToTargetClass(cId, uId, directPair.id);
+        } else {
+          openSyncTargetModal(cId, uId);
+        }
+      } else if (action === "openWholeTuteModal") {
+        openWholeTuteModal(btn.dataset.classId, btn.dataset.unitId);
       } else if (action === "newPresetForm") {
         route.expandedUnitId = btn.dataset.unitId;
         route.editingPresetId = null;
@@ -1617,7 +2064,7 @@
           pushCloudData();
           showToast("Preset deleted.", "info");
           render();
-        });
+        }, "Delete Preset", "Delete");
       } else if (action === "adminLogout") {
         isAdminLoggedIn = false;
         route.view = "home";
@@ -1631,6 +2078,128 @@
         a.click();
         showToast("Backup JSON downloaded!", "success");
       }
+    });
+
+    // Unit Add / Edit Modal Submit
+    document.getElementById("unitModalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cls = CLASSES.find((c) => c.id === unitModalState.classId);
+      if (!cls) return;
+      const en = document.getElementById("unitEnInput").value.trim();
+      const si = document.getElementById("unitSiInput").value.trim();
+      if (!en) return;
+
+      const list = ensureCustomUnitsForClass(cls);
+      if (unitModalState.mode === "edit" && unitModalState.unitId) {
+        const target = list.find((u) => u.id === unitModalState.unitId);
+        if (target) {
+          target.en = en;
+          target.si = si;
+        }
+        showToast("Unit name updated & synced!", "success");
+      } else {
+        const pos = Math.max(0, Math.min(list.length, parseInt(document.getElementById("unitPosSelect").value, 10) || 0));
+        const newUnit = {
+          id: "unit_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          num: "Unit " + String(pos + 1).padStart(2, "0"),
+          en,
+          si
+        };
+        list.splice(pos, 0, newUnit);
+        appData.customUnits[cls.id] = renumberUnits(list);
+        route.expandedUnitId = newUnit.id;
+        showToast(`Inserted "${newUnit.num} — ${en}"! Subsequent units auto-renumbered.`, "success");
+      }
+
+      closeUnitModal();
+      pushCloudData();
+      render();
+    });
+
+    document.getElementById("closeUnitModalBtn").addEventListener("click", closeUnitModal);
+    document.getElementById("cancelUnitModalBtn").addEventListener("click", closeUnitModal);
+    document.getElementById("unitModal").addEventListener("click", (e) => {
+      if (e.target.id === "unitModal") closeUnitModal();
+    });
+
+    // Whole Tute Modal File Upload & Submit
+    document.getElementById("wholeTuteFileInput").addEventListener("change", async () => {
+      const input = document.getElementById("wholeTuteFileInput");
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const label = document.getElementById("wholeTuteUploadText");
+      const cls = CLASSES.find((c) => c.id === wholeTuteState.classId);
+      const unit = cls ? getClassUnits(cls).find((u) => u.id === wholeTuteState.unitId) : null;
+
+      if (!cloudApiUrl) {
+        showToast("Cloud Sync not connected. Paste Google Drive link directly.", "info");
+        input.value = "";
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showToast("File is over 15MB. Upload to Drive and paste link directly.", "error");
+        input.value = "";
+        return;
+      }
+
+      label.textContent = "Uploading...";
+      const res = await uploadTuteToDrive(file, cls ? cls.title : "MindSpark", unit ? unit.num : "WholeTute");
+      label.textContent = "Upload Tute";
+      input.value = "";
+
+      if (res.ok) {
+        document.getElementById("wholeTuteUrlInput").value = res.driveUrl;
+        document.getElementById("wholeTuteNameInput").value = res.fileName;
+        showToast("Whole Tute uploaded to Google Drive!", "success");
+      } else {
+        showToast("Upload failed: " + res.reason, "error");
+      }
+    });
+
+    document.getElementById("wholeTuteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const url = document.getElementById("wholeTuteUrlInput").value.trim();
+      const name = document.getElementById("wholeTuteNameInput").value.trim();
+      if (!url) return;
+
+      const key = wholeTuteState.classId + "__" + wholeTuteState.unitId;
+      const presets = Array.isArray(appData.lessons[key]) ? appData.lessons[key] : [];
+      if (presets.length === 0) {
+        showToast("Add at least 1 recording preset to this unit first, then apply Whole Tute.", "info");
+        closeWholeTuteModal();
+        return;
+      }
+
+      appData.lessons[key] = presets.map((p) => ({
+        ...p,
+        tuteUrl: url,
+        tuteName: name || "Unit Complete Tute"
+      }));
+
+      closeWholeTuteModal();
+      pushCloudData();
+      showToast(`Whole Tute link applied to all ${presets.length} recordings in this unit!`, "success");
+      render();
+    });
+
+    document.getElementById("closeWholeTuteBtn").addEventListener("click", closeWholeTuteModal);
+    document.getElementById("cancelWholeTuteBtn").addEventListener("click", closeWholeTuteModal);
+    document.getElementById("wholeTuteModal").addEventListener("click", (e) => {
+      if (e.target.id === "wholeTuteModal") closeWholeTuteModal();
+    });
+
+    // Sync Target Picker Modal
+    document.getElementById("syncTargetList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sync-target]");
+      if (!btn) return;
+      const targetId = btn.dataset.syncTarget;
+      closeSyncTargetModal();
+      syncUnitToTargetClass(syncModalState.classId, syncModalState.unitId, targetId);
+    });
+    document.getElementById("closeSyncTargetBtn").addEventListener("click", closeSyncTargetModal);
+    document.getElementById("cancelSyncTargetBtn").addEventListener("click", closeSyncTargetModal);
+    document.getElementById("syncTargetModal").addEventListener("click", (e) => {
+      if (e.target.id === "syncTargetModal") closeSyncTargetModal();
     });
 
     document.getElementById("navBrandBtn").addEventListener("click", () => {
@@ -1683,7 +2252,7 @@
     });
 
     // =========================================================================
-    // INITIALIZE APP
+    // INITIALIZE APP — Auto-loads your live Cloud data on startup!
     // =========================================================================
     loadLocalData();
     render();
