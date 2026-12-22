@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mind Spark — Study With Us | A/L Recordings &amp; Tutes</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mind Spark" />
+  <meta name="theme-color" content="#070b17" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1099,8 +1104,13 @@
       window.OneSignalDeferred = window.OneSignalDeferred || [];
       window.OneSignalDeferred.push(async function (OneSignal) {
         try {
+          const basePath = window.location.pathname.endsWith("/")
+            ? window.location.pathname
+            : window.location.pathname.replace(/\/[^/]*$/, "/");
           await OneSignal.init({
             appId: appId,
+            serviceWorkerPath: basePath + "OneSignalSDKWorker.js",
+            serviceWorkerParam: { scope: basePath },
             allowLocalhostAsSecureOrigin: true,
             notifyButton: { enable: false }
           });
@@ -1142,7 +1152,8 @@
       const txt = document.getElementById("pushStatusText");
       const btn = document.getElementById("enablePushBtn");
       if (!txt || !btn) return;
-      const granted = ("Notification" in window && Notification.permission === "granted");
+      const osOptedIn = Boolean(window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription && window.OneSignal.User.PushSubscription.optedIn);
+      const granted = osOptedIn || ("Notification" in window && Notification.permission === "granted" && !(appData.siteConfig && appData.siteConfig.oneSignalAppId));
       if (granted) {
         txt.textContent = "✅ Push Alerts Active — අලුත් recording upload කළ ගමන් ඔයාට alert එනවා!";
         btn.textContent = "Enabled ✓";
