@@ -1096,27 +1096,36 @@
     // =========================================================================
     // AUTOMATED REAL PUSH NOTIFICATIONS (OneSignal + Code.gs + Browser Fallback)
     // =========================================================================
+    let oneSignalReady = false;
+    let oneSignalInitError = "";
+
     function initOneSignalIfConfigured() {
       const cfg = appData.siteConfig || createDefaultSiteConfig();
       const appId = (cfg.oneSignalAppId || "").trim();
       if (!appId || oneSignalInitializedAppId === appId) return;
       oneSignalInitializedAppId = appId;
+      oneSignalReady = false;
+      oneSignalInitError = "";
       window.OneSignalDeferred = window.OneSignalDeferred || [];
       window.OneSignalDeferred.push(async function (OneSignal) {
         try {
           const basePath = window.location.pathname.endsWith("/")
             ? window.location.pathname
             : window.location.pathname.replace(/\/[^/]*$/, "/");
+          const swRelPath = basePath.replace(/^\/+/, "") + "OneSignalSDKWorker.js";
           await OneSignal.init({
             appId: appId,
-            serviceWorkerPath: basePath + "OneSignalSDKWorker.js",
+            serviceWorkerPath: swRelPath,
             serviceWorkerParam: { scope: basePath },
             allowLocalhostAsSecureOrigin: true,
             notifyButton: { enable: false }
           });
+          oneSignalReady = true;
           updatePushStatusUI();
         } catch (err) {
+          oneSignalInitError = (err && err.message) ? err.message : String(err || "OneSignal init failed");
           console.warn("OneSignal init:", err);
+          updatePushStatusUI();
         }
       });
     }
@@ -1124,27 +1133,49 @@
     async function requestPushSubscription() {
       const cfg = appData.siteConfig || createDefaultSiteConfig();
       const appId = (cfg.oneSignalAppId || "").trim();
-      if (appId && window.OneSignal) {
+      const btn = document.getElementById("enablePushBtn");
+      if (btn) btn.textContent = "Enabling...";
+      if (appId && window.OneSignal && oneSignalReady) {
         try {
           await window.OneSignal.Notifications.requestPermission();
           if (window.OneSignal.User && window.OneSignal.User.PushSubscription) {
             await window.OneSignal.User.PushSubscription.optIn();
           }
-          showToast("🔔 Push Notifications enabled! අලුත් recordings දාපු ගමන් alert එනවා.", "success");
+          const granted = Boolean(window.OneSignal.Notifications && window.OneSignal.Notifications.permission);
+          if (granted) {
+            showToast("🔔 Push Notifications enabled! අලුත් recordings දාපු ගමන් alert එනවා.", "success");
+          } else {
+            showToast("Notification permission Allow කළේ නෑ. Browser settings වලින් Allow කරන්න.", "info");
+          }
           updatePushStatusUI();
           return;
-        } catch (e) {}
+        } catch (e) {
+          console.warn("OneSignal requestPermission error:", e);
+          showToast("Push error: " + (e && e.message ? e.message : "Could not enable alerts"), "error");
+          updatePushStatusUI();
+          return;
+        }
+      }
+      if (appId && oneSignalInitError) {
+        showToast("OneSignal Web Push setup incomplete: " + oneSignalInitError, "error");
+        updatePushStatusUI();
+        return;
       }
       if ("Notification" in window) {
-        const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          showToast("🔔 Browser Notifications enabled!", "success");
-        } else {
-          showToast("Notifications permission was denied in browser settings.", "info");
+        try {
+          const perm = await Notification.requestPermission();
+          if (perm === "granted") {
+            showToast("🔔 Browser Notifications enabled!", "success");
+          } else {
+            showToast("Notifications permission was denied in browser settings.", "info");
+          }
+        } catch (e) {
+          showToast("Push notifications could not be enabled here.", "error");
         }
         updatePushStatusUI();
       } else {
-        showToast("Push notifications are not supported on this browser.", "info");
+        showToast("iPhone වල නම් Safari → Share → Add to Home Screen කරලා App එකෙන් open කරන්න.", "info");
+        updatePushStatusUI();
       }
     }
 
