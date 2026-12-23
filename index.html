@@ -1900,11 +1900,22 @@
       const newest = list[0];
       if (newest && (newest.createdAt || 0) > lastSeen) {
         hasShownNewRecToast = true;
+        const fallbackText = newest.lessonTitle || newest.message || "New update available!";
         const msg = newest.kind === "recording"
-          ? `🔔 New Recording! ${newest.classTitle} — ${newest.lessonTitle}`
-          : `🔔 ${newest.lessonTitle}`;
+          ? `🔔 New Recording! ${newest.classTitle || ""} — ${fallbackText}`
+          : newest.kind === "paper"
+          ? `📄 New Paper! ${newest.classTitle || ""} — ${newest.unitLabel ? newest.unitLabel + " • " : ""}${fallbackText}`
+          : `🔔 ${fallbackText}`;
         showToast(msg, "info", () => {
-          if (newest.classId && newest.unitId) {
+          if (newest.kind === "paper" && newest.classId && newest.paperCategoryId && newest.paperMediumId) {
+            markNotificationsSeen();
+            route.view = "paperList";
+            route.classId = newest.classId;
+            route.paperCategoryId = newest.paperCategoryId;
+            route.paperMediumId = newest.paperMediumId;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (newest.classId && newest.unitId) {
             markNotificationsSeen();
             route.view = "unitDetail";
             route.classId = newest.classId;
@@ -1937,16 +1948,17 @@
       } else {
         listEl.innerHTML = list.map((n) => `
           <button type="button" data-notif-class="${escapeHtml(n.classId || '')}" data-notif-unit="${escapeHtml(n.unitId || '')}"
+            data-notif-paper-cat="${escapeHtml(n.paperCategoryId || '')}" data-notif-paper-med="${escapeHtml(n.paperMediumId || '')}"
             class="w-full text-left p-3.5 rounded-xl bg-slate-900/90 hover:bg-sky-500/15 border border-slate-800 hover:border-sky-400/50 transition block">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${n.kind === 'recording' ? 'bg-sky-500/20 text-sky-300' : 'bg-amber-500/20 text-amber-300'}">
-                ${n.kind === "recording" ? escapeHtml((n.batch || "") + " " + (n.type || "Recording")) : "Announcement"}
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${n.kind === 'recording' ? 'bg-sky-500/20 text-sky-300' : n.kind === 'paper' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                ${n.kind === "recording" ? escapeHtml((n.batch || "") + " " + (n.type || "Recording")) : n.kind === "paper" ? escapeHtml((n.batch || "") + " Paper") : "Announcement"}
               </span>
               <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(formatRelativeTime(n.createdAt))}</span>
             </div>
             ${n.classTitle ? `<div class="text-xs font-extrabold text-white">${escapeHtml(n.classTitle)}</div>` : ""}
             ${n.unitLabel ? `<div class="text-[11px] text-sky-300 font-semibold mt-0.5">${escapeHtml(n.unitLabel)}</div>` : ""}
-            <div class="text-xs text-slate-300 mt-1">${escapeHtml(n.lessonTitle || "")}</div>
+            <div class="text-xs text-slate-300 mt-1">${escapeHtml(n.lessonTitle || n.message || "")}</div>
           </button>
         `).join("");
       }
@@ -3903,7 +3915,7 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1">Telegram Link * (https://t.me/...)</label>
-                <input id="paperTelegramInput" type="url" required value="${editingItem ? escapeHtml(editingItem.telegramUrl) : ""}"
+                <input id="paperTelegramInput" type="text" required value="${editingItem ? escapeHtml(editingItem.telegramUrl) : ""}"
                   placeholder="https://t.me/..."
                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
               </div>
@@ -3912,13 +3924,13 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label class="block text-xs font-bold text-emerald-300 mb-1">Marking Scheme Telegram Link (Optional)</label>
-                <input id="paperMarkingSchemeInput" type="url" value="${editingItem ? escapeHtml(editingItem.markingSchemeUrl || "") : ""}"
+                <input id="paperMarkingSchemeInput" type="text" value="${editingItem ? escapeHtml(editingItem.markingSchemeUrl || "") : ""}"
                   placeholder="https://t.me/... (optional)"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1">YouTube Discussion Link (Optional)</label>
-                <input id="paperYoutubeInput" type="url" value="${editingItem ? escapeHtml(editingItem.youtubeUrl || "") : ""}"
+                <input id="paperYoutubeInput" type="text" value="${editingItem ? escapeHtml(editingItem.youtubeUrl || "") : ""}"
                   placeholder="https://youtu.be/... (optional)"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
               </div>
@@ -4239,11 +4251,16 @@
           const medId = paperItemForm.dataset.mediumId;
           const cls = findClassById(cId);
           if (!cls) return;
+          const normalizeLink = (u) => {
+            const s = (u || "").trim();
+            if (!s) return "";
+            return /^https?:\/\//i.test(s) ? s : "https://" + s;
+          };
           const title = document.getElementById("paperTitleInput").value.trim();
-          const telegramUrl = document.getElementById("paperTelegramInput").value.trim();
-          const markingSchemeUrl = document.getElementById("paperMarkingSchemeInput").value.trim();
+          const telegramUrl = normalizeLink(document.getElementById("paperTelegramInput").value);
+          const markingSchemeUrl = normalizeLink(document.getElementById("paperMarkingSchemeInput").value);
           const note = document.getElementById("paperNoteInput").value.trim();
-          const youtubeUrl = document.getElementById("paperYoutubeInput").value.trim();
+          const youtubeUrl = normalizeLink(document.getElementById("paperYoutubeInput").value);
           if (!title || !telegramUrl) {
             showToast("Please enter both Paper Title and Telegram Link.", "error");
             return;
@@ -4276,14 +4293,33 @@
               youtubeUrl,
               createdAt: Date.now()
             });
-            const catObj = rec.categories.find((c) => c.id === catId);
-            const medObj = PAPER_MEDIUMS.find((m) => m.id === medId);
-            addSiteNotification({
-              title: `📄 New Paper: ${cls.title}`,
-              body: `${catObj ? catObj.title : ""} (${medObj ? medObj.label : ""}) — ${title}`,
-              tag: `${cls.batch} Paper`,
-              autoPush: true
-            });
+            try {
+              const catObj = rec.categories.find((c) => c.id === catId);
+              const medObj = PAPER_MEDIUMS.find((m) => m.id === medId);
+              const catLabel = catObj ? catObj.title : `${cls.batch} Paper Class`;
+              const medLabel = medObj ? medObj.label : "";
+              const unitLine = medLabel ? `${catLabel} — ${medLabel}` : catLabel;
+              if (!Array.isArray(appData.notifications)) appData.notifications = [];
+              appData.notifications.unshift({
+                id: "notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                kind: "paper",
+                classId: cls.id,
+                classTitle: cls.title,
+                batch: cls.batch,
+                type: "Paper",
+                paperCategoryId: catId,
+                paperMediumId: medId,
+                unitLabel: unitLine,
+                lessonTitle: `${title} uploaded`,
+                createdAt: Date.now()
+              });
+              if (appData.notifications.length > 50) {
+                appData.notifications = appData.notifications.slice(0, 50);
+              }
+              sendAutomatedPushNotification(`📄 New Paper — ${cls.title}`, `${unitLine} • ${title} uploaded!`);
+            } catch (err) {
+              console.warn("Paper notification warning:", err);
+            }
             showToast("📄 Paper published & synced!", "success");
           }
           pushCloudData();
