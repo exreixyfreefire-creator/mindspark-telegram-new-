@@ -364,7 +364,7 @@
           </span>
           <div>
             <h2 class="text-base font-extrabold text-white">New Recordings &amp; Alerts</h2>
-            <p class="text-[11px] text-slate-400">අලුතෙන් upload කළ පාඩම් කෙලින්ම බලන්න</p>
+            <p class="text-[11px] text-slate-400">View the latest uploaded lessons and announcements</p>
           </div>
         </div>
         <button id="closeNotifModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
@@ -374,7 +374,7 @@
       <div id="pushSubscribeBanner" class="mb-3 p-3 rounded-xl bg-gradient-to-r from-sky-500/15 to-indigo-500/15 border border-sky-400/35 flex items-center justify-between gap-2.5">
         <div class="min-w-0">
           <div class="text-xs font-extrabold text-white">⚡ Instant Push Notifications</div>
-          <div id="pushStatusText" class="text-[11px] text-slate-300">අලුත් recording එකක් දාපු ගමන් phone එකටම alert ගන්න.</div>
+          <div id="pushStatusText" class="text-[11px] text-slate-300">Get instant phone alerts as soon as new recordings are uploaded.</div>
         </div>
         <button id="enablePushBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-sky-500 hover:bg-sky-400 text-slate-950 transition">
           Enable Alerts
@@ -536,7 +536,7 @@
           </div>
         </div>
         <div id="customSubjectWrap" class="hidden">
-          <label class="block text-xs font-bold text-sky-300 mb-1">Custom Subject Name (ඕනෑම විෂයක්)</label>
+          <label class="block text-xs font-bold text-sky-300 mb-1">Custom Subject Name</label>
           <input id="classCustomSubjectInput" type="text" placeholder="e.g. SFT, ET, BST, Economics, Accounting" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
         </div>
         <div>
@@ -562,7 +562,7 @@
       </div>
       <form id="unitModalForm" class="space-y-4">
         <div id="unitPosGroup">
-          <label for="unitPosSelect" class="block text-xs font-bold text-sky-300 mb-1.5">Insert Position (මැදින් දැම්මොත් පහළ අංක ඔටෝම +1 වෙනවා)</label>
+          <label for="unitPosSelect" class="block text-xs font-bold text-sky-300 mb-1.5">Insert Position (Units below will auto-renumber)</label>
           <select id="unitPosSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white"></select>
         </div>
         <div>
@@ -570,8 +570,8 @@
           <input id="unitEnInput" type="text" required placeholder="e.g. Structure and Bonding" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
         </div>
         <div>
-          <label for="unitSiInput" class="block text-xs font-bold text-slate-300 mb-1.5">Unit Subtitle (සිංහල නම — Optional)</label>
-          <input id="unitSiInput" type="text" placeholder="උදා: ව්‍යුහය හා බන්ධන" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+          <label for="unitSiInput" class="block text-xs font-bold text-slate-300 mb-1.5">Unit Subtitle (Optional)</label>
+          <input id="unitSiInput" type="text" placeholder="e.g. Structure & Bonding" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
         </div>
         <div class="flex items-center justify-end gap-2.5 pt-1">
           <button id="cancelUnitModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Cancel</button>
@@ -641,8 +641,8 @@
     <div class="glass-panel w-full max-w-lg rounded-2xl p-6 shadow-2xl border border-purple-500/45 view-enter max-h-[86vh] flex flex-col">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div>
-          <h3 class="text-base font-extrabold text-purple-300">📘 විවරණ පොත් — Physics Past Paper MCQs</h3>
-          <p id="vivaranaModalSubtitle" class="text-xs text-slate-400 mt-0.5">මෙතන upload කරන විවරණ පොත් සෑම Physics වර්ෂයකම (2026/2027/2028/2029+) මෙම පාඩම උඩින් ඔටෝම පෙන්වනවා.</p>
+          <h3 class="text-base font-extrabold text-purple-300">📘 Vivarana Books — Physics Past Paper MCQs</h3>
+          <p id="vivaranaModalSubtitle" class="text-xs text-slate-400 mt-0.5">Books uploaded here automatically appear above this unit across all Physics batches (2026–2029+).</p>
         </div>
         <button id="closeVivaranaModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -660,8 +660,8 @@
           </label>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">විවරණ පොතේ නම (Book Title)</label>
-          <input id="vivaranaTitleInput" type="text" required placeholder="උදා: යාන්ත්‍ර විද්‍යාව — Past Paper MCQ & විවරණ පොත" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-purple-400 outline-none text-sm text-white" />
+          <label class="block text-xs font-bold text-slate-300 mb-1">Vivarana Book Title</label>
+          <input id="vivaranaTitleInput" type="text" required placeholder="e.g. Mechanics — Past Paper MCQ & Vivarana Book" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-purple-400 outline-none text-sm text-white" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-1">Google Drive PDF Link</label>
@@ -669,7 +669,7 @@
         </div>
         <div class="flex items-center justify-end gap-2.5 pt-1">
           <button id="cancelVivaranaModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Close</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white transition keep-white">+ Add විවරණ පොත</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white transition keep-white">+ Add Vivarana Book</button>
         </div>
       </form>
     </div>
@@ -777,7 +777,7 @@
           year: "2026",
           badge: "A/L 2026",
           title: "2026 Recordings + Tutes",
-          subtitle: "Theory & Revision — Chemistry, Physics, Biology",
+          subtitle: "Theory, Revision & Paper — Chemistry, Physics, Biology, Com.Maths",
           color: "sky",
           hidden: false
         },
@@ -786,7 +786,7 @@
           year: "2027",
           badge: "A/L 2027",
           title: "2027 Recordings + Tutes",
-          subtitle: "Revision — Chemistry, Physics, Biology, Com.Maths",
+          subtitle: "Revision & Paper — Chemistry, Physics, Biology, Com.Maths",
           color: "emerald",
           hidden: false
         },
@@ -794,9 +794,18 @@
           id: "batch_2028",
           year: "2028",
           badge: "A/L 2028",
-          title: "2028 Theory & Revision",
-          subtitle: "Theory — Chemistry, Physics (Revision: Not Started)",
+          title: "2028 Recordings + Tutes",
+          subtitle: "Theory, Revision & Paper — Chemistry, Physics, Biology, Com.Maths",
           color: "amber",
+          hidden: false
+        },
+        {
+          id: "batch_2029",
+          year: "2029",
+          badge: "A/L 2029",
+          title: "2029 Recordings + Tutes",
+          subtitle: "Theory, Revision & Paper — Chemistry, Physics, Biology, Com.Maths",
+          color: "violet",
           hidden: false
         }
       ];
@@ -812,14 +821,54 @@
         { id: "chem_2026_rev",    batch: "2026", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake", title: "Amila Dasanayake Chemistry 2026 Revision", hidden: false },
         { id: "phy_2026_rev",     batch: "2026", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",  title: "Anuradha Perera Physics 2026 Revision", hidden: false },
         { id: "bio_2026_rev",     batch: "2026", type: "Revision", subject: "biology",   teacher: "Dinesh Muthugala", title: "Dinesh Muthugala Biology 2026 Revision", hidden: false },
+        // 2026 Paper
+        { id: "phy_2026_paper",   batch: "2026", type: "Paper", subject: "physics",   teacher: "Anuradha Perera",  title: "2026 Physics Anuradha Perera Paper Class", hidden: false },
+        { id: "chem_2026_paper",  batch: "2026", type: "Paper", subject: "chemistry", teacher: "Amila Dasanayake", title: "2026 Chemistry Amila Dasanayake Paper Class", hidden: false },
+        { id: "bio_2026_paper",   batch: "2026", type: "Paper", subject: "biology",   teacher: "Dinesh Muthugala", title: "2026 Biology Dinesh Muthugala Paper Class", hidden: false },
+        { id: "maths_2026_paper", batch: "2026", type: "Paper", subject: "maths",     teacher: "Ruwan Darshana",   title: "2026 Com.Maths Ruwan Darshana Paper Class", hidden: false },
+
         // 2027 Revision
-        { id: "chem_2027_rev",    batch: "2027", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake",  title: "Amila Dasanayake Chemistry 2027 Revision", hidden: false },
-        { id: "phy_2027_rev",     batch: "2027", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",   title: "Anuradha Perera Physics 2027 Revision", hidden: false },
+        { id: "chem_2027_rev",    batch: "2027", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake",   title: "Amila Dasanayake Chemistry 2027 Revision", hidden: false },
+        { id: "phy_2027_rev",     batch: "2027", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",    title: "Anuradha Perera Physics 2027 Revision", hidden: false },
         { id: "bio_2027_rev",     batch: "2027", type: "Revision", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "Sashanka Dhanujaya Biology 2027 Revision", hidden: false },
-        { id: "maths_2027_rev",   batch: "2027", type: "Revision", subject: "maths",     teacher: "Ruwan Darshana",    title: "Ruwan Darshana Com.Maths 2027 Revision", hidden: false },
+        { id: "maths_2027_rev",   batch: "2027", type: "Revision", subject: "maths",     teacher: "Ruwan Darshana",     title: "Ruwan Darshana Com.Maths 2027 Revision", hidden: false },
+        // 2027 Paper
+        { id: "phy_2027_paper",   batch: "2027", type: "Paper", subject: "physics",   teacher: "Anuradha Perera",    title: "2027 Physics Anuradha Perera Paper Class", hidden: false },
+        { id: "chem_2027_paper",  batch: "2027", type: "Paper", subject: "chemistry", teacher: "Amila Dasanayake",   title: "2027 Chemistry Amila Dasanayake Paper Class", hidden: false },
+        { id: "bio_2027_paper",   batch: "2027", type: "Paper", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "2027 Biology Sashanka Dhanujaya Paper Class", hidden: false },
+        { id: "maths_2027_paper", batch: "2027", type: "Paper", subject: "maths",     teacher: "Ruwan Darshana",     title: "2027 Com.Maths Ruwan Darshana Paper Class", hidden: false },
+
         // 2028 Theory
-        { id: "chem_2028_theory", batch: "2028", type: "Theory", subject: "chemistry", teacher: "Amila Dasanayake", title: "Amila Dasanayake Chemistry 2028 Theory", hidden: false },
-        { id: "phy_2028_theory",  batch: "2028", type: "Theory", subject: "physics",   teacher: "Anuradha Perera",  title: "Anuradha Perera Physics 2028 Theory", hidden: false }
+        { id: "chem_2028_theory",  batch: "2028", type: "Theory", subject: "chemistry", teacher: "Amila Dasanayake",   title: "Amila Dasanayake Chemistry 2028 Theory", hidden: false },
+        { id: "phy_2028_theory",   batch: "2028", type: "Theory", subject: "physics",   teacher: "Anuradha Perera",    title: "Anuradha Perera Physics 2028 Theory", hidden: false },
+        { id: "bio_2028_theory",   batch: "2028", type: "Theory", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "Sashanka Dhanujaya Biology 2028 Theory", hidden: false },
+        { id: "maths_2028_theory", batch: "2028", type: "Theory", subject: "maths",     teacher: "Ruwan Darshana",     title: "Ruwan Darshana Com.Maths 2028 Theory", hidden: false },
+        // 2028 Revision
+        { id: "chem_2028_rev",     batch: "2028", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake",   title: "Amila Dasanayake Chemistry 2028 Revision", hidden: false },
+        { id: "phy_2028_rev",      batch: "2028", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",    title: "Anuradha Perera Physics 2028 Revision", hidden: false },
+        { id: "bio_2028_rev",      batch: "2028", type: "Revision", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "Sashanka Dhanujaya Biology 2028 Revision", hidden: false },
+        { id: "maths_2028_rev",    batch: "2028", type: "Revision", subject: "maths",     teacher: "Ruwan Darshana",     title: "Ruwan Darshana Com.Maths 2028 Revision", hidden: false },
+        // 2028 Paper
+        { id: "phy_2028_paper",    batch: "2028", type: "Paper", subject: "physics",   teacher: "Anuradha Perera",    title: "2028 Physics Anuradha Perera Paper Class", hidden: false },
+        { id: "chem_2028_paper",   batch: "2028", type: "Paper", subject: "chemistry", teacher: "Amila Dasanayake",   title: "2028 Chemistry Amila Dasanayake Paper Class", hidden: false },
+        { id: "bio_2028_paper",    batch: "2028", type: "Paper", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "2028 Biology Sashanka Dhanujaya Paper Class", hidden: false },
+        { id: "maths_2028_paper",  batch: "2028", type: "Paper", subject: "maths",     teacher: "Ruwan Darshana",     title: "2028 Com.Maths Ruwan Darshana Paper Class", hidden: false },
+
+        // 2029 Theory
+        { id: "chem_2029_theory",  batch: "2029", type: "Theory", subject: "chemistry", teacher: "Amila Dasanayake",   title: "Amila Dasanayake Chemistry 2029 Theory", hidden: false },
+        { id: "phy_2029_theory",   batch: "2029", type: "Theory", subject: "physics",   teacher: "Anuradha Perera",    title: "Anuradha Perera Physics 2029 Theory", hidden: false },
+        { id: "bio_2029_theory",   batch: "2029", type: "Theory", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "Sashanka Dhanujaya Biology 2029 Theory", hidden: false },
+        { id: "maths_2029_theory", batch: "2029", type: "Theory", subject: "maths",     teacher: "Ruwan Darshana",     title: "Ruwan Darshana Com.Maths 2029 Theory", hidden: false },
+        // 2029 Revision
+        { id: "chem_2029_rev",     batch: "2029", type: "Revision", subject: "chemistry", teacher: "Amila Dasanayake",   title: "Amila Dasanayake Chemistry 2029 Revision", hidden: false },
+        { id: "phy_2029_rev",      batch: "2029", type: "Revision", subject: "physics",   teacher: "Anuradha Perera",    title: "Anuradha Perera Physics 2029 Revision", hidden: false },
+        { id: "bio_2029_rev",      batch: "2029", type: "Revision", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "Sashanka Dhanujaya Biology 2029 Revision", hidden: false },
+        { id: "maths_2029_rev",    batch: "2029", type: "Revision", subject: "maths",     teacher: "Ruwan Darshana",     title: "Ruwan Darshana Com.Maths 2029 Revision", hidden: false },
+        // 2029 Paper
+        { id: "phy_2029_paper",    batch: "2029", type: "Paper", subject: "physics",   teacher: "Anuradha Perera",    title: "2029 Physics Anuradha Perera Paper Class", hidden: false },
+        { id: "chem_2029_paper",   batch: "2029", type: "Paper", subject: "chemistry", teacher: "Amila Dasanayake",   title: "2029 Chemistry Amila Dasanayake Paper Class", hidden: false },
+        { id: "bio_2029_paper",    batch: "2029", type: "Paper", subject: "biology",   teacher: "Sashanka Dhanujaya", title: "2029 Biology Sashanka Dhanujaya Paper Class", hidden: false },
+        { id: "maths_2029_paper",  batch: "2029", type: "Paper", subject: "maths",     teacher: "Ruwan Darshana",     title: "2029 Com.Maths Ruwan Darshana Paper Class", hidden: false }
       ];
     }
 
@@ -1013,8 +1062,32 @@
       if (!Array.isArray(merged.notifications)) merged.notifications = [];
       if (!Array.isArray(merged.physicsPracticals)) merged.physicsPracticals = [];
       if (!merged.physicsVivarana || typeof merged.physicsVivarana !== "object") merged.physicsVivarana = {};
+      if (!merged.paperClasses || typeof merged.paperClasses !== "object") merged.paperClasses = {};
       if (!merged.customUnits || typeof merged.customUnits !== "object") merged.customUnits = {};
       if (!merged.lessons || typeof merged.lessons !== "object") merged.lessons = {};
+
+      // Safely merge 2029 batch, 2028 Bio/Maths/Revision, and 2026-2029 Paper Classes
+      // into existing Cloud DB ONCE without touching any existing recordings or settings.
+      if (!merged.paperCatalogV1Seeded) {
+        const defBatches = createDefaultBatches();
+        defBatches.forEach((db) => {
+          const existing = merged.batches.find((b) => b.id === db.id || b.year === db.year);
+          if (!existing) {
+            merged.batches.push({ ...db });
+          } else if (existing.year === "2028" && String(existing.subtitle || "").includes("Not Started")) {
+            existing.title = db.title;
+            existing.subtitle = db.subtitle;
+          }
+        });
+        const defClasses = createDefaultClasses();
+        defClasses.forEach((dc) => {
+          if (!merged.classes.some((c) => c.id === dc.id)) {
+            merged.classes.push({ ...dc });
+          }
+        });
+        merged.paperCatalogV1Seeded = true;
+      }
+
       return merged;
     }
 
@@ -1035,14 +1108,92 @@
     let oneSignalInitializedAppId = "";
 
     let route = {
-      view: "home", // home | batch | classUnits | unitDetail | adminDashboard | adminClassEditor
+      view: "home", // home | batch | classUnits | unitDetail | paperCategories | paperMediums | paperList | adminDashboard | adminClassEditor | adminPaperEditor
       batch: "2026",
       classId: null,
       unitId: null,
+      paperCategoryId: null,
+      paperMediumId: null,
+      editingPaperId: null,
       adminTab: "classes", // classes | cms | notifications | social | settings
       expandedUnitId: null,
       editingPresetId: null
     };
+
+    const PAPER_MEDIUMS = [
+      {
+        id: "sinhala",
+        label: "Sinhala Medium",
+        badge: "Sinhala Medium",
+        accent: "from-sky-500/20 to-indigo-500/20 border-sky-400/40 hover:border-sky-300"
+      },
+      {
+        id: "tamil",
+        label: "Tamil Medium",
+        badge: "Tamil Medium",
+        accent: "from-emerald-500/20 to-teal-500/20 border-emerald-400/40 hover:border-emerald-300"
+      },
+      {
+        id: "english",
+        label: "English Medium",
+        badge: "English Medium",
+        accent: "from-violet-500/20 to-fuchsia-500/20 border-violet-400/40 hover:border-violet-300"
+      }
+    ];
+
+    function isPaperClass(cls) {
+      return Boolean(cls && String(cls.type || "").toLowerCase() === "paper");
+    }
+
+    function getDefaultPaperCategories(cls) {
+      const yr = cls && cls.batch ? cls.batch : "";
+      const prefix = yr ? yr + " " : "";
+      return [
+        { id: "full_paper", title: `${prefix}Full Paper Class` },
+        { id: "main_paper", title: `${prefix}Main Paper Class` }
+      ];
+    }
+
+    function getPaperClassRecord(cls) {
+      if (!cls) return { categories: [], items: {} };
+      const store = (appData.paperClasses && appData.paperClasses[cls.id]) || null;
+      const categories = (store && Array.isArray(store.categories) && store.categories.length > 0)
+        ? store.categories
+        : getDefaultPaperCategories(cls);
+      const items = (store && store.items && typeof store.items === "object") ? store.items : {};
+      return { categories, items };
+    }
+
+    function ensurePaperClassRecord(cls) {
+      if (!appData.paperClasses || typeof appData.paperClasses !== "object") appData.paperClasses = {};
+      if (!appData.paperClasses[cls.id]) {
+        appData.paperClasses[cls.id] = {
+          categories: getDefaultPaperCategories(cls),
+          items: {}
+        };
+      }
+      const rec = appData.paperClasses[cls.id];
+      if (!Array.isArray(rec.categories) || rec.categories.length === 0) {
+        rec.categories = getDefaultPaperCategories(cls);
+      }
+      if (!rec.items || typeof rec.items !== "object") rec.items = {};
+      return rec;
+    }
+
+    function getPaperItems(cls, categoryId, mediumId) {
+      const rec = getPaperClassRecord(cls);
+      const key = `${categoryId}__${mediumId}`;
+      return Array.isArray(rec.items[key]) ? rec.items[key] : [];
+    }
+
+    function getPaperCategoryTotal(cls, categoryId) {
+      return PAPER_MEDIUMS.reduce((sum, m) => sum + getPaperItems(cls, categoryId, m.id).length, 0);
+    }
+
+    function getPaperClassTotalCount(cls) {
+      const rec = getPaperClassRecord(cls);
+      return rec.categories.reduce((sum, cat) => sum + getPaperCategoryTotal(cls, cat.id), 0);
+    }
 
     function getAllBatches(includeHidden = false) {
       const list = Array.isArray(appData.batches) ? appData.batches : createDefaultBatches();
@@ -1143,9 +1294,9 @@
           }
           const granted = Boolean(window.OneSignal.Notifications && window.OneSignal.Notifications.permission);
           if (granted) {
-            showToast("🔔 Push Notifications enabled! අලුත් recordings දාපු ගමන් alert එනවා.", "success");
+            showToast("🔔 Push Notifications enabled! You will receive instant alerts for new uploads.", "success");
           } else {
-            showToast("Notification permission Allow කළේ නෑ. Browser settings වලින් Allow කරන්න.", "info");
+            showToast("Notification permission was not granted. Please allow notifications in browser settings.", "info");
           }
           updatePushStatusUI();
           return;
@@ -1174,7 +1325,7 @@
         }
         updatePushStatusUI();
       } else {
-        showToast("iPhone වල නම් Safari → Share → Add to Home Screen කරලා App එකෙන් open කරන්න.", "info");
+        showToast("On iPhone, open in Safari → Share → Add to Home Screen, then launch the app to enable alerts.", "info");
         updatePushStatusUI();
       }
     }
@@ -1186,11 +1337,11 @@
       const osOptedIn = Boolean(window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription && window.OneSignal.User.PushSubscription.optedIn);
       const granted = osOptedIn || ("Notification" in window && Notification.permission === "granted" && !(appData.siteConfig && appData.siteConfig.oneSignalAppId));
       if (granted) {
-        txt.textContent = "✅ Push Alerts Active — අලුත් recording upload කළ ගමන් ඔයාට alert එනවා!";
+        txt.textContent = "✅ Push Alerts Active — Instant alerts enabled for all new uploads!";
         btn.textContent = "Enabled ✓";
         btn.className = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/25 border border-emerald-400/40 text-emerald-300";
       } else {
-        txt.textContent = "අලුත් recording එකක් දාපු ගමන් phone එකටම alert ගන්න.";
+        txt.textContent = "Get instant phone alerts as soon as new recordings are uploaded.";
         btn.textContent = "Enable Alerts";
         btn.className = "shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-sky-500 hover:bg-sky-400 text-slate-950 transition";
       }
@@ -1750,7 +1901,7 @@
       if (newest && (newest.createdAt || 0) > lastSeen) {
         hasShownNewRecToast = true;
         const msg = newest.kind === "recording"
-          ? `🔔 අලුත් Recording එකක්! ${newest.classTitle} — ${newest.lessonTitle}`
+          ? `🔔 New Recording! ${newest.classTitle} — ${newest.lessonTitle}`
           : `🔔 ${newest.lessonTitle}`;
         showToast(msg, "info", () => {
           if (newest.classId && newest.unitId) {
@@ -1780,7 +1931,7 @@
         listEl.innerHTML = `
           <div class="text-center py-8 text-slate-400 text-xs">
             <div class="text-2xl mb-2">🔔</div>
-            තවම අලුත් notifications නැහැ. Admin විසින් අලුත් recording එකක් upload කළ ගමන් මෙතන පෙන්වනවා!
+            No new notifications yet. Updates will appear here as soon as new content is uploaded.
           </div>
         `;
       } else {
@@ -2163,7 +2314,8 @@
     function renderClassButton(cls, isAdminMode) {
       const themeClass = getSubjectThemeClass(cls.subject);
       const badge = getSubjectBadgeMeta(cls.subject, cls.customSubjectName);
-      const count = getClassTotalPresets(cls.id);
+      const isPaper = isPaperClass(cls);
+      const count = isPaper ? getPaperClassTotalCount(cls) : getClassTotalPresets(cls.id);
       const artSvg = getSubjectArt(cls.subject);
 
       return `
@@ -2178,7 +2330,7 @@
                   ${badge.label} &bull; ${escapeHtml(cls.batch)} ${escapeHtml(cls.type)}
                 </span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-black/20 ${cls.subject === 'chemistry' || cls.subject === 'physics' ? 'text-slate-950' : 'text-white'}">
-                  ${count} ${count === 1 ? "Lesson" : "Lessons"}
+                  ${isPaper ? `${count} ${count === 1 ? "Paper" : "Papers"}` : `${count} ${count === 1 ? "Lesson" : "Lessons"}`}
                 </span>
                 ${cls.hidden ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white keep-white">Hidden</span>` : ""}
               </div>
@@ -2186,7 +2338,9 @@
                 ${escapeHtml(cls.title)}
               </h3>
               <p class="text-xs sm:text-sm opacity-85 mt-1 font-medium">
-                ${isAdminMode ? "Click to edit syllabus units & upload presets →" : "Click to browse syllabus units, recordings & tutes →"}
+                ${isPaper
+                  ? (isAdminMode ? "Click to manage Full Paper / Main Paper & Telegram links →" : "Click to open Full Paper & Main Paper classes →")
+                  : (isAdminMode ? "Click to edit syllabus units & upload presets →" : "Click to browse syllabus units, recordings & tutes →")}
               </p>
             </div>
             <div class="art-layer">${artSvg}</div>
@@ -2517,8 +2671,8 @@
                   <div class="flex items-center gap-2.5">
                     <span class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-xl">📘</span>
                     <div>
-                      <h2 class="text-sm sm:text-base font-extrabold text-white">විවරණ පොත් — Past Paper MCQs &amp; විවරණ</h2>
-                      <p class="text-[11px] text-slate-300">මෙම පාඩමට අදාළ Past Paper MCQ ප්‍රශ්න හා සම්පූර්ණ විවරණ</p>
+                      <h2 class="text-sm sm:text-base font-extrabold text-white">Vivarana Books — Past Paper MCQs &amp; Explanations</h2>
+                      <p class="text-[11px] text-slate-300">Past Paper MCQ questions and complete explanations for this unit</p>
                     </div>
                   </div>
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-500/20 text-purple-300 border border-purple-400/35">
@@ -2527,7 +2681,7 @@
                 </div>
                 ${vivList.length === 0 ? `
                   <div class="text-xs text-slate-400 bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-3">
-                    මෙම පාඩමට අදාළ විවරණ පොත ළඟදීම Admin විසින් එකතු කරනු ලැබේ.
+                    Vivarana book for this unit will be uploaded soon.
                   </div>
                 ` : `
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2536,7 +2690,7 @@
                         class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-900/85 hover:bg-purple-500/20 border border-purple-400/35 hover:border-purple-300 transition group">
                         <div class="min-w-0">
                           <div class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(vb.title)}</div>
-                          <div class="text-[11px] text-purple-300 font-semibold mt-0.5">Download PDF විවරණ පොත →</div>
+                          <div class="text-[11px] text-purple-300 font-semibold mt-0.5">Download Vivarana PDF →</div>
                         </div>
                         <span class="shrink-0 w-9 h-9 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-black text-xs group-hover:scale-105 transition">PDF</span>
                       </a>
@@ -2553,7 +2707,7 @@
                 <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
               </div>
               <h3 class="text-base font-bold text-white">No Recordings Added Yet</h3>
-              <p class="text-xs text-slate-400 mt-1">මෙම පාඩමට අදාල Recordings සහ Tutes ළඟදීම Admin විසින් එකතු කරනු ලැබේ.</p>
+              <p class="text-xs text-slate-400 mt-1">Recordings and Tutes for this unit will be added soon.</p>
             </div>
           ` : `
             <div class="space-y-6">
@@ -2643,7 +2797,7 @@
             <div>
               <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 mb-2">A/L Physics Practical Hub</span>
               <h1 class="text-2xl sm:text-3xl font-black text-white">⚡ Super Practicals</h1>
-              <p class="text-xs sm:text-sm text-sky-100 mt-1">සියලුම Physics Practical පාඩම්, පරීක්ෂණ වීඩියෝ සහ Practical Tutes</p>
+              <p class="text-xs sm:text-sm text-sky-100 mt-1">All Physics Practical lessons, experiment videos, and Practical Tutes</p>
             </div>
             <div class="text-4xl shrink-0">🔬</div>
           </div>
@@ -2652,7 +2806,7 @@
             <div class="glass-panel rounded-2xl p-10 text-center border border-slate-800">
               <div class="text-4xl mb-3">🔬</div>
               <h3 class="text-base font-bold text-white">No Super Practicals Uploaded Yet</h3>
-              <p class="text-xs text-slate-400 mt-1">Physics Super Practicals පාඩම් ළඟදීම Admin විසින් එකතු කරනු ලැබේ.</p>
+              <p class="text-xs text-slate-400 mt-1">Physics Super Practicals lessons will be added soon.</p>
             </div>
           ` : `
             <div class="space-y-6">
@@ -2719,7 +2873,7 @@
           <div class="super-practical-btn rounded-2xl p-5 sm:p-6 mb-6 flex items-center justify-between gap-4">
             <div>
               <h1 class="text-xl sm:text-2xl font-black text-white">⚡ Admin — Physics Super Practicals</h1>
-              <p class="text-xs text-sky-100 mt-1">මෙතන upload කරන සෑම Practical එකක්ම සෑම Physics වර්ෂයකම Super Practicals බට්න් එක ඇතුළේ live පෙන්වනවා + Auto Push Notification යනවා!</p>
+              <p class="text-xs text-sky-100 mt-1">Every practical uploaded here goes live across all Physics batches and triggers an automatic push notification.</p>
             </div>
             <div class="text-3xl shrink-0">🔬</div>
           </div>
@@ -2752,7 +2906,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Practical Title</label>
-              <input id="practicalTitleInput" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="උදා: Vernier Calliper & Micrometer Screw Gauge Practical" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+              <input id="practicalTitleInput" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="e.g. Vernier Calliper & Micrometer Screw Gauge Practical" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">YouTube Video Link</label>
@@ -2838,7 +2992,7 @@
               <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 class="text-sm font-extrabold text-white">Dynamic Batches &amp; Classes Manager</h2>
-                  <p class="text-xs text-slate-400">2028, 2029 හෝ ඕනෑම අලුත් Batch / Theory / Revision Class එකක් කෝඩ් නොකරම add කරන්න.</p>
+                  <p class="text-xs text-slate-400">Add or manage Batches, Theory, Revision, and Paper Classes without editing code.</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <button type="button" data-action="openAddBatchModal" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-400 hover:to-indigo-400 text-white shadow-md transition keep-white">
@@ -2992,7 +3146,7 @@
                       <span class="text-xs font-extrabold text-sky-300">📢 Show Top Notice Banner</span>
                       <input id="cmsNoticeEnabled" type="checkbox" ${cfg.noticeEnabled ? "checked" : ""} class="w-4 h-4 accent-sky-400" />
                     </label>
-                    <input id="cmsNoticeText" type="text" value="${escapeHtml(cfg.noticeText)}" placeholder="e.g. අද රාත්‍රී 8ට 2026 Chemistry අලුත් Recording එක upload වේ!" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none" />
+                    <input id="cmsNoticeText" type="text" value="${escapeHtml(cfg.noticeText)}" placeholder="e.g. New 2026 Chemistry recording goes live tonight at 8 PM!" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none" />
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <select id="cmsNoticeStyle" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white outline-none">
                         <option value="sky" ${cfg.noticeStyle === "sky" ? "selected" : ""}>Blue Info</option>
@@ -3025,7 +3179,7 @@
                   <div class="flex items-center justify-between gap-2">
                     <div>
                       <h2 class="text-base font-extrabold text-white">4. Custom Widget / HTML &amp; CSS Box (Advanced)</h2>
-                      <p class="text-xs text-slate-400">හිතෙන ඕනිම extra widget එකක් (countdown, poster, embed) හෝ custom CSS එකක් මෙතනින් live දාන්න.</p>
+                      <p class="text-xs text-slate-400">Add custom HTML widgets (countdowns, banners, embeds) or custom CSS live.</p>
                     </div>
                     <button type="button" data-action="clearCustomCode" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Clear Code</button>
                   </div>
@@ -3052,7 +3206,7 @@
               <!-- 5. Custom Buttons & Extra Cards Manager -->
               <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-slate-700/80 space-y-4">
                 <h2 class="text-base font-extrabold text-white">5. Custom Extra Buttons / Cards (Home Page)</h2>
-                <p class="text-xs text-slate-400">Mind Spark Study App, Past Papers, Telegram Group වගේ ඕනෑම extra card එකක් මුල් පිටුවට එකතු කරන්න.</p>
+                <p class="text-xs text-slate-400">Add extra cards such as Study App, Past Papers, or Telegram Group links to the home page.</p>
 
                 ${customCards.length > 0 ? `
                   <div class="space-y-2.5">
@@ -3099,7 +3253,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 class="text-base font-extrabold text-white">⚡ Automated Push Notifications (OneSignal Free)</h2>
-                    <p class="text-xs text-slate-400 mt-0.5">මෙතන OneSignal App ID සහ REST API Key දාලා Save කළාම, ඔයා අලුත් Recording එකක් upload කරන හැම වෙලාවකම සයිට් එක close කරන් ඉන්න ළමයින්ගේ phones වලටත් ඔටෝම Push Notification යනවා!</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Enter your OneSignal App ID and REST API Key to send automatic push notifications to all subscribed devices whenever new content is published.</p>
                   </div>
                   <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${cfg.oneSignalAppId && cfg.oneSignalRestKey ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-amber-500/20 text-amber-300 border border-amber-500/35'}">
                     ${cfg.oneSignalAppId && cfg.oneSignalRestKey ? "Auto-Push Ready ✓" : "Setup Needed"}
@@ -3132,9 +3286,9 @@
               </div>
               <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-slate-700/80">
                 <h2 class="text-base font-extrabold text-white mb-1">Send Custom Notification to All Students</h2>
-                <p class="text-xs text-slate-400 mb-4">අලුත් recording එකක් upload කළාම auto notification එකක් යනවා. ඊට අමතරව ඕනිම alert එකක් මෙතනින් යවන්න පුළුවන්.</p>
+                <p class="text-xs text-slate-400 mb-4">New uploads trigger automatic alerts. You can also broadcast a custom announcement below.</p>
                 <form id="customNotifForm" class="flex flex-col sm:flex-row gap-2.5">
-                  <input id="customNotifText" type="text" required placeholder="e.g. අද Physics 2027 Revision අලුත් Tute එක upload කළා!" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                  <input id="customNotifText" type="text" required placeholder="e.g. New Physics 2027 Revision Tute is now available!" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
                   <button type="submit" class="px-5 py-2.5 rounded-xl font-bold text-xs bg-sky-500 hover:bg-sky-400 text-slate-950 transition shrink-0">
                     🔔 Post Notification
                   </button>
@@ -3242,7 +3396,7 @@
                   </div>
                 </form>
                 <div class="mt-4 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-                  <strong class="text-emerald-300">100% Safe Cloud Live:</strong> ඔයා දැනටමත් upload කරපු හැම ලින්ක් එකක්ම Google Sheet එකෙන් auto load වෙනවා.
+                  <strong class="text-emerald-300">100% Safe Cloud Live:</strong> All your uploaded links and settings sync automatically with Google Sheets.
                 </div>
               </div>
             </div>
@@ -3365,7 +3519,7 @@
                         ${cls.subject === "physics" ? `
                           <button type="button" data-action="openVivaranaModal" data-class-id="${cls.id}" data-unit-id="${u.id}"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-purple-600 hover:bg-purple-500 text-white shadow-md shadow-purple-600/25 transition keep-white">
-                            <span>📘 විවරණ පොත් (${((appData.physicsVivarana && appData.physicsVivarana[u.id]) || []).length})</span>
+                            <span>📘 Vivarana Books (${((appData.physicsVivarana && appData.physicsVivarana[u.id]) || []).length})</span>
                           </button>
                         ` : ""}
                       </div>
@@ -3412,8 +3566,8 @@
                         </div>
 
                         <div>
-                          <label class="block text-xs font-bold text-slate-300 mb-1.5">Lesson Title (පාඩමේ නම)</label>
-                          <input id="presetTitleInput" type="text" required value="${escapeHtml(editingPreset ? editingPreset.title : '')}" placeholder="උදා: Day 01 - Atomic Structure Part 1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                          <label class="block text-xs font-bold text-slate-300 mb-1.5">Lesson Title</label>
+                          <input id="presetTitleInput" type="text" required value="${escapeHtml(editingPreset ? editingPreset.title : '')}" placeholder="e.g. Day 01 - Atomic Structure Part 1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
                         </div>
 
                         <div>
@@ -3461,6 +3615,371 @@
       `;
     }
 
+
+    // =========================================================================
+    // PAPER CLASS VIEWS (Level 1: Categories -> Level 2: 3 Mediums -> Level 3: Telegram Papers)
+    // =========================================================================
+    const TELEGRAM_ICON_SVG = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`;
+
+    function renderPaperCategoriesView() {
+      const cls = findClassById(route.classId);
+      if (!cls) return renderHomeView();
+      const rec = getPaperClassRecord(cls);
+      const themeClass = getSubjectThemeClass(cls.subject);
+      const badge = getSubjectBadgeMeta(cls.subject, cls.customSubjectName);
+
+      return `
+        <section class="view-enter max-w-3xl mx-auto">
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <button type="button" data-action="openBatch" data-batch="${escapeHtml(cls.batch)}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back to ${escapeHtml(cls.batch)} Classes
+            </button>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badge.pill}">${badge.label} &bull; Paper Class</span>
+          </div>
+
+          <div class="subject-btn ${themeClass} rounded-2xl p-6 mb-7 relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-85 mb-1">${escapeHtml(cls.batch)} Paper Class</div>
+              <h1 class="text-xl sm:text-2xl font-black tracking-tight">${escapeHtml(cls.title)}</h1>
+              <p class="text-xs sm:text-sm opacity-85 mt-1 font-medium">Select a paper class category below.</p>
+            </div>
+            <div class="art-layer">${getSubjectArt(cls.subject)}</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${rec.categories.map((cat, idx) => {
+              const total = getPaperCategoryTotal(cls, cat.id);
+              const isFirst = idx % 2 === 0;
+              return `
+                <button type="button" data-action="openPaperCategory" data-class-id="${cls.id}" data-category-id="${escapeHtml(cat.id)}"
+                  class="group text-left glass-panel rounded-2xl p-6 border ${isFirst ? 'border-sky-400/40 hover:border-sky-300 bg-gradient-to-br from-sky-500/15 to-indigo-500/10' : 'border-emerald-400/40 hover:border-emerald-300 bg-gradient-to-br from-emerald-500/15 to-teal-500/10'} transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isFirst ? 'bg-sky-500/20 text-sky-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                      📄 ${isFirst ? "Full Paper" : "Main Paper"}
+                    </span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900/70 text-slate-300 border border-slate-700/80">
+                      ${total} ${total === 1 ? "Paper" : "Papers"}
+                    </span>
+                  </div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug mb-1.5">
+                    ${escapeHtml(cat.title)}
+                  </h2>
+                  <p class="text-xs text-slate-300 flex items-center justify-between">
+                    <span>Sinhala, Tamil &amp; English Medium</span>
+                    <span class="text-base font-black group-hover:translate-x-1 transition-transform">→</span>
+                  </p>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPaperMediumsView() {
+      const cls = findClassById(route.classId);
+      if (!cls) return renderHomeView();
+      const rec = getPaperClassRecord(cls);
+      const cat = rec.categories.find((c) => c.id === route.paperCategoryId) || rec.categories[0];
+      if (!cat) return renderPaperCategoriesView();
+
+      return `
+        <section class="view-enter max-w-3xl mx-auto">
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <button type="button" data-action="studentOpenClass" data-class-id="${cls.id}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back to ${escapeHtml(cls.batch)} Paper Classes
+            </button>
+            <span class="text-xs font-semibold text-slate-400 truncate max-w-[200px] sm:max-w-none">${escapeHtml(cls.title)}</span>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 border border-slate-700/80 mb-7">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-1">${escapeHtml(cls.title)}</div>
+            <h1 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(cat.title)}</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Select your medium below.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${PAPER_MEDIUMS.map((m) => {
+              const items = getPaperItems(cls, cat.id, m.id);
+              return `
+                <button type="button" data-action="openPaperMedium" data-class-id="${cls.id}" data-category-id="${escapeHtml(cat.id)}" data-medium-id="${m.id}"
+                  class="group text-left glass-panel rounded-2xl p-5 sm:p-6 border bg-gradient-to-br ${m.accent} transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/60 text-white border border-white/15">
+                        ${escapeHtml(m.badge)}
+                      </span>
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900/75 text-slate-200 border border-slate-700/80">
+                        ${items.length} ${items.length === 1 ? "Paper" : "Papers"}
+                      </span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug mb-1">
+                      ${escapeHtml(cat.title)} — ${escapeHtml(m.label)}
+                    </h2>
+                  </div>
+                  <p class="text-xs text-slate-300 flex items-center justify-between mt-3">
+                    <span>Open Papers</span>
+                    <span class="text-base font-black group-hover:translate-x-1 transition-transform">→</span>
+                  </p>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPaperListView() {
+      const cls = findClassById(route.classId);
+      if (!cls) return renderHomeView();
+      const rec = getPaperClassRecord(cls);
+      const cat = rec.categories.find((c) => c.id === route.paperCategoryId) || rec.categories[0];
+      const med = PAPER_MEDIUMS.find((m) => m.id === route.paperMediumId) || PAPER_MEDIUMS[0];
+      if (!cat || !med) return renderPaperCategoriesView();
+      const items = getPaperItems(cls, cat.id, med.id);
+
+      return `
+        <section class="view-enter max-w-3xl mx-auto">
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <button type="button" data-action="openPaperCategory" data-class-id="${cls.id}" data-category-id="${escapeHtml(cat.id)}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              Back to Mediums
+            </button>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-300">
+              ${escapeHtml(med.label)}
+            </span>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 border border-slate-700/80 mb-6">
+            <div class="text-xs font-bold text-slate-400 mb-1">${escapeHtml(cls.title)}</div>
+            <h1 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(cat.title)} — ${escapeHtml(med.label)}</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Click the Telegram button below to view and download the paper.</p>
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="glass-panel rounded-2xl p-8 border border-dashed border-slate-700 text-center">
+              <div class="text-3xl mb-2">📄</div>
+              <p class="text-sm font-bold text-slate-200">No Papers Uploaded Yet</p>
+              <p class="text-xs text-slate-400 mt-1">Papers for this medium will appear here as soon as they are uploaded.</p>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${items.map((item, idx) => `
+                <div class="glass-panel rounded-2xl p-5 border border-slate-700/80 hover:border-sky-400/50 transition">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                      Paper ${String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span class="text-[11px] text-slate-400">${escapeHtml(med.label)}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-white mb-1">${escapeHtml(item.title)}</h3>
+                  ${item.note ? `<p class="text-xs text-slate-400 mb-4">${escapeHtml(item.note)}</p>` : `<div class="mb-4"></div>`}
+
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="${escapeHtml(item.telegramUrl)}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white shadow-lg shadow-sky-500/25 transition keep-white w-full sm:w-auto">
+                      ${TELEGRAM_ICON_SVG}
+                      <span>View &amp; Download Paper via Telegram</span>
+                    </a>
+                    ${item.markingSchemeUrl ? `
+                      <a href="${escapeHtml(item.markingSchemeUrl)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/25 transition keep-white w-full sm:w-auto">
+                        ${TELEGRAM_ICON_SVG}
+                        <span>View &amp; Download Marking Scheme via Telegram</span>
+                      </a>
+                    ` : ""}
+                    ${item.youtubeUrl ? `
+                      <a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-rose-600/90 hover:bg-rose-500 text-white transition keep-white w-full sm:w-auto">
+                        ▶ Watch Discussion
+                      </a>
+                    ` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderAdminPaperEditorView() {
+      const cls = findClassById(route.classId);
+      if (!cls) return renderAdminDashboardView();
+      const rec = getPaperClassRecord(cls);
+      const activeCatId = (route.paperCategoryId && rec.categories.some((c) => c.id === route.paperCategoryId))
+        ? route.paperCategoryId
+        : (rec.categories[0] ? rec.categories[0].id : "full_paper");
+      const activeCat = rec.categories.find((c) => c.id === activeCatId) || rec.categories[0];
+      const activeMedId = PAPER_MEDIUMS.some((m) => m.id === route.paperMediumId) ? route.paperMediumId : "sinhala";
+      const activeMed = PAPER_MEDIUMS.find((m) => m.id === activeMedId) || PAPER_MEDIUMS[0];
+      const items = getPaperItems(cls, activeCat.id, activeMed.id);
+      const editingItem = route.editingPaperId ? items.find((x) => x.id === route.editingPaperId) : null;
+
+      return `
+        <section class="view-enter max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <button type="button" data-action="openAdminDashboard" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg>
+              Back to Admin Dashboard
+            </button>
+            <button type="button" data-action="studentOpenClass" data-class-id="${cls.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-sky-300 transition">
+              👁 Preview Student View
+            </button>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-sky-500/35 mb-6">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-1">📄 Paper Class Manager &bull; ${escapeHtml(cls.batch)}</div>
+            <h1 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(cls.title)}</h1>
+            <p class="text-xs text-slate-400 mt-1">Select Full Paper / Main Paper and Medium (Sinhala, Tamil, or English) to manage Telegram paper links.</p>
+          </div>
+
+          <!-- Step 1: Select Category (Full Paper / Main Paper / Custom) -->
+          <div class="mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">1. Select Paper Class Category</span>
+              <button type="button" data-action="addPaperCategory" data-class-id="${cls.id}" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 transition">
+                + Add Custom Category
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${rec.categories.map((cat) => {
+                const isAct = cat.id === activeCat.id;
+                const cnt = getPaperCategoryTotal(cls, cat.id);
+                return `
+                  <div class="inline-flex items-center rounded-xl overflow-hidden border ${isAct ? 'border-sky-400 bg-sky-500 text-slate-950' : 'border-slate-700 bg-slate-800/80 text-slate-200'}">
+                    <button type="button" data-action="adminSelectPaperCat" data-class-id="${cls.id}" data-category-id="${escapeHtml(cat.id)}"
+                      class="px-4 py-2 text-xs sm:text-sm font-extrabold transition">
+                      ${escapeHtml(cat.title)} (${cnt})
+                    </button>
+                    ${rec.categories.length > 1 && cat.id !== "full_paper" && cat.id !== "main_paper" ? `
+                      <button type="button" data-action="deletePaperCategory" data-class-id="${cls.id}" data-category-id="${escapeHtml(cat.id)}" title="Delete Category"
+                        class="px-2 py-2 text-xs font-bold ${isAct ? 'bg-black/15 hover:bg-black/25 text-slate-950' : 'bg-rose-500/20 hover:bg-rose-500/35 text-rose-300'}">✕</button>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Step 2: Select Medium (3 Separate Mediums) -->
+          <div class="mb-6">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">2. Select Medium</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${PAPER_MEDIUMS.map((m) => {
+                const isAct = m.id === activeMed.id;
+                const cnt = getPaperItems(cls, activeCat.id, m.id).length;
+                return `
+                  <button type="button" data-action="adminSelectPaperMed" data-class-id="${cls.id}" data-category-id="${escapeHtml(activeCat.id)}" data-medium-id="${m.id}"
+                    class="px-4 py-3 rounded-xl text-left border transition ${isAct ? 'bg-indigo-500/25 border-indigo-400 text-white shadow-lg shadow-indigo-500/15' : 'bg-slate-900/70 border-slate-700/80 text-slate-300 hover:border-slate-500'}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs sm:text-sm font-extrabold">${escapeHtml(m.label)}</span>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-950/60 text-sky-300">${cnt}</span>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Step 3: Add / Edit Paper Form -->
+          <form id="paperItemForm" data-class-id="${cls.id}" data-category-id="${escapeHtml(activeCat.id)}" data-medium-id="${activeMed.id}"
+            class="glass-panel rounded-2xl p-5 sm:p-6 border border-sky-500/35 space-y-4 mb-6">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold text-sky-300">
+                ${editingItem ? "Edit Paper" : `+ Add Paper to ${escapeHtml(activeCat.title)} (${escapeHtml(activeMed.label)})`}
+              </h2>
+              ${editingItem ? `<button type="button" data-action="cancelEditPaper" class="text-xs font-bold text-slate-400 hover:text-white">Cancel Edit</button>` : ""}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Paper Title *</label>
+                <input id="paperTitleInput" type="text" required value="${editingItem ? escapeHtml(editingItem.title) : ""}"
+                  placeholder="e.g. Full Paper 01 — MCQ & Essay"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Telegram Link * (https://t.me/...)</label>
+                <input id="paperTelegramInput" type="url" required value="${editingItem ? escapeHtml(editingItem.telegramUrl) : ""}"
+                  placeholder="https://t.me/..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-emerald-300 mb-1">Marking Scheme Telegram Link (Optional)</label>
+                <input id="paperMarkingSchemeInput" type="url" value="${editingItem ? escapeHtml(editingItem.markingSchemeUrl || "") : ""}"
+                  placeholder="https://t.me/... (optional)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">YouTube Discussion Link (Optional)</label>
+                <input id="paperYoutubeInput" type="url" value="${editingItem ? escapeHtml(editingItem.youtubeUrl || "") : ""}"
+                  placeholder="https://youtu.be/... (optional)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Short Note (Optional)</label>
+              <input id="paperNoteInput" type="text" value="${editingItem ? escapeHtml(editingItem.note || "") : ""}"
+                placeholder="e.g. MCQ + Structured Essay + Marking Scheme"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-[#229ED9] hover:bg-[#1b8cc2] text-white shadow-lg shadow-sky-500/20 transition keep-white">
+                ${TELEGRAM_ICON_SVG}
+                <span>${editingItem ? "Update Paper" : "Save & Publish Paper"}</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Uploaded Papers List -->
+          <div class="space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 pl-1">
+              Uploaded Papers (${items.length}) — ${escapeHtml(activeCat.title)} (${escapeHtml(activeMed.label)})
+            </h3>
+            ${items.length === 0 ? `
+              <div class="glass-panel rounded-2xl p-6 border border-dashed border-slate-700 text-center text-xs text-slate-400">
+                No papers uploaded for this medium yet. Use the form above to add the first paper.
+              </div>
+            ` : items.map((item, idx) => `
+              <div class="glass-panel rounded-2xl p-4 border border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-sky-400 mb-0.5">Paper ${String(idx + 1).padStart(2, "0")}</div>
+                  <div class="text-sm font-extrabold text-white truncate">${escapeHtml(item.title)}</div>
+                  ${item.note ? `<div class="text-xs text-slate-400 mt-0.5">${escapeHtml(item.note)}</div>` : ""}
+                  <div class="flex flex-wrap items-center gap-2 mt-2">
+                    <a href="${escapeHtml(item.telegramUrl)}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white keep-white">
+                      ${TELEGRAM_ICON_SVG}
+                      <span>View &amp; Download Paper via Telegram</span>
+                    </a>
+                    ${item.markingSchemeUrl ? `
+                      <a href="${escapeHtml(item.markingSchemeUrl)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white keep-white">
+                        ${TELEGRAM_ICON_SVG}
+                        <span>View &amp; Download Marking Scheme via Telegram</span>
+                      </a>
+                    ` : ""}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-action="editPaperItem" data-paper-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300">Edit</button>
+                  <button type="button" data-action="deletePaperItem" data-class-id="${cls.id}" data-category-id="${escapeHtml(activeCat.id)}" data-medium-id="${activeMed.id}" data-paper-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Delete</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
     // =========================================================================
     // MAIN RENDER & DYNAMIC FORM LISTENERS
     // =========================================================================
@@ -3485,12 +4004,20 @@
         root.innerHTML = renderClassUnitsView();
       } else if (route.view === "unitDetail") {
         root.innerHTML = renderUnitDetailView();
+      } else if (route.view === "paperCategories") {
+        root.innerHTML = renderPaperCategoriesView();
+      } else if (route.view === "paperMediums") {
+        root.innerHTML = renderPaperMediumsView();
+      } else if (route.view === "paperList") {
+        root.innerHTML = renderPaperListView();
       } else if (route.view === "physicsPracticals") {
         root.innerHTML = renderPhysicsPracticalsView();
       } else if (route.view === "adminDashboard") {
         root.innerHTML = isAdminLoggedIn ? renderAdminDashboardView() : renderHomeView();
       } else if (route.view === "adminClassEditor") {
         root.innerHTML = isAdminLoggedIn ? renderAdminClassEditorView() : renderHomeView();
+      } else if (route.view === "adminPaperEditor") {
+        root.innerHTML = isAdminLoggedIn ? renderAdminPaperEditorView() : renderHomeView();
       } else if (route.view === "adminPhysicsPracticals") {
         root.innerHTML = isAdminLoggedIn ? renderAdminPhysicsPracticalsView() : renderHomeView();
       }
@@ -3702,6 +4229,68 @@
         });
       }
 
+      // Paper Class Item Form (Admin)
+      const paperItemForm = document.getElementById("paperItemForm");
+      if (paperItemForm) {
+        paperItemForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const cId = paperItemForm.dataset.classId;
+          const catId = paperItemForm.dataset.categoryId;
+          const medId = paperItemForm.dataset.mediumId;
+          const cls = findClassById(cId);
+          if (!cls) return;
+          const title = document.getElementById("paperTitleInput").value.trim();
+          const telegramUrl = document.getElementById("paperTelegramInput").value.trim();
+          const markingSchemeUrl = document.getElementById("paperMarkingSchemeInput").value.trim();
+          const note = document.getElementById("paperNoteInput").value.trim();
+          const youtubeUrl = document.getElementById("paperYoutubeInput").value.trim();
+          if (!title || !telegramUrl) {
+            showToast("Please enter both Paper Title and Telegram Link.", "error");
+            return;
+          }
+          const rec = ensurePaperClassRecord(cls);
+          const key = `${catId}__${medId}`;
+          if (!Array.isArray(rec.items[key])) rec.items[key] = [];
+
+          if (route.editingPaperId) {
+            const idx = rec.items[key].findIndex((x) => x.id === route.editingPaperId);
+            if (idx !== -1) {
+              rec.items[key][idx] = {
+                ...rec.items[key][idx],
+                title,
+                telegramUrl,
+                markingSchemeUrl,
+                note,
+                youtubeUrl
+              };
+            }
+            route.editingPaperId = null;
+            showToast("Paper updated & synced!", "success");
+          } else {
+            rec.items[key].push({
+              id: "paper_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+              title,
+              telegramUrl,
+              markingSchemeUrl,
+              note,
+              youtubeUrl,
+              createdAt: Date.now()
+            });
+            const catObj = rec.categories.find((c) => c.id === catId);
+            const medObj = PAPER_MEDIUMS.find((m) => m.id === medId);
+            addSiteNotification({
+              title: `📄 New Paper: ${cls.title}`,
+              body: `${catObj ? catObj.title : ""} (${medObj ? medObj.label : ""}) — ${title}`,
+              tag: `${cls.batch} Paper`,
+              autoPush: true
+            });
+            showToast("📄 Paper published & synced!", "success");
+          }
+          pushCloudData();
+          render();
+        });
+      }
+
       // Physics Super Practicals Form & PDF Upload
       const practicalForm = document.getElementById("practicalForm");
       if (practicalForm) {
@@ -3907,8 +4496,29 @@
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "studentOpenClass") {
-        route.view = "classUnits";
         route.classId = btn.dataset.classId;
+        const cls = findClassById(route.classId);
+        if (isPaperClass(cls)) {
+          route.view = "paperCategories";
+          route.paperCategoryId = null;
+          route.paperMediumId = null;
+        } else {
+          route.view = "classUnits";
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (action === "openPaperCategory") {
+        route.classId = btn.dataset.classId;
+        route.paperCategoryId = btn.dataset.categoryId;
+        route.paperMediumId = null;
+        route.view = "paperMediums";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (action === "openPaperMedium") {
+        route.classId = btn.dataset.classId;
+        route.paperCategoryId = btn.dataset.categoryId;
+        route.paperMediumId = btn.dataset.mediumId;
+        route.view = "paperList";
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "studentOpenUnit") {
@@ -4027,14 +4637,84 @@
           render();
         }, "Clear Notifications", "Clear All");
       } else if (action === "adminOpenClass") {
-        route.view = "adminClassEditor";
         route.classId = btn.dataset.classId;
         const cls = findClassById(route.classId);
-        const firstUnit = cls ? getClassUnits(cls)[0] : null;
-        route.expandedUnitId = firstUnit ? firstUnit.id : null;
-        route.editingPresetId = null;
+        if (isPaperClass(cls)) {
+          const rec = getPaperClassRecord(cls);
+          route.view = "adminPaperEditor";
+          route.paperCategoryId = rec.categories[0] ? rec.categories[0].id : "full_paper";
+          route.paperMediumId = "sinhala";
+          route.editingPaperId = null;
+        } else {
+          route.view = "adminClassEditor";
+          const firstUnit = cls ? getClassUnits(cls)[0] : null;
+          route.expandedUnitId = firstUnit ? firstUnit.id : null;
+          route.editingPresetId = null;
+        }
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (action === "adminSelectPaperCat") {
+        route.classId = btn.dataset.classId;
+        route.paperCategoryId = btn.dataset.categoryId;
+        route.editingPaperId = null;
+        render();
+      } else if (action === "adminSelectPaperMed") {
+        route.classId = btn.dataset.classId;
+        route.paperCategoryId = btn.dataset.categoryId;
+        route.paperMediumId = btn.dataset.mediumId;
+        route.editingPaperId = null;
+        render();
+      } else if (action === "addPaperCategory") {
+        const cls = findClassById(btn.dataset.classId);
+        if (!cls) return;
+        const name = window.prompt("Enter new Paper Class Category name (e.g. 2027 Model Paper Class):");
+        if (!name || !name.trim()) return;
+        const rec = ensurePaperClassRecord(cls);
+        const newId = "cat_" + Date.now();
+        rec.categories.push({ id: newId, title: name.trim() });
+        route.paperCategoryId = newId;
+        route.editingPaperId = null;
+        pushCloudData();
+        showToast("Category added!", "success");
+        render();
+      } else if (action === "deletePaperCategory") {
+        const cls = findClassById(btn.dataset.classId);
+        const catId = btn.dataset.categoryId;
+        if (!cls || !catId) return;
+        openConfirmModal("Delete this Paper Category and its uploaded papers?", () => {
+          const rec = ensurePaperClassRecord(cls);
+          rec.categories = rec.categories.filter((c) => c.id !== catId);
+          PAPER_MEDIUMS.forEach((m) => delete rec.items[`${catId}__${m.id}`]);
+          route.paperCategoryId = rec.categories[0] ? rec.categories[0].id : null;
+          route.editingPaperId = null;
+          pushCloudData();
+          showToast("Category deleted.", "info");
+          render();
+        }, "Delete Category", "Delete");
+      } else if (action === "editPaperItem") {
+        route.editingPaperId = btn.dataset.paperId;
+        render();
+        window.scrollTo({ top: 180, behavior: "smooth" });
+      } else if (action === "cancelEditPaper") {
+        route.editingPaperId = null;
+        render();
+      } else if (action === "deletePaperItem") {
+        const cls = findClassById(btn.dataset.classId);
+        const catId = btn.dataset.categoryId;
+        const medId = btn.dataset.mediumId;
+        const pId = btn.dataset.paperId;
+        if (!cls) return;
+        openConfirmModal("Delete this paper from the list?", () => {
+          const rec = ensurePaperClassRecord(cls);
+          const key = `${catId}__${medId}`;
+          if (Array.isArray(rec.items[key])) {
+            rec.items[key] = rec.items[key].filter((x) => x.id !== pId);
+          }
+          if (route.editingPaperId === pId) route.editingPaperId = null;
+          pushCloudData();
+          showToast("Paper deleted.", "info");
+          render();
+        }, "Delete Paper", "Delete");
       } else if (action === "toggleAdminUnit") {
         const uid = btn.dataset.unitId;
         route.expandedUnitId = route.expandedUnitId === uid ? null : uid;
@@ -4106,7 +4786,7 @@
           render();
         }, "Delete Practical", "Delete");
       } else if (action === "sendTestPush") {
-        sendAutomatedPushNotification("🔔 Mind Spark Test Alert", "Auto Push Notifications හරියටම වැඩ කරනවා! 🚀").then((r) => {
+        sendAutomatedPushNotification("🔔 Mind Spark Test Alert", "Auto Push Notifications are working perfectly! 🚀").then((r) => {
           if (r.status === "ok") showToast("Test Push Notification sent to all subscribed devices!", "success");
           else if (r.status === "unconfigured") showToast("Save your OneSignal App ID & REST API Key first.", "info");
           else showToast("Push failed: " + (r.message || "Check OneSignal keys & updated Code.gs"), "error");
@@ -4466,7 +5146,7 @@
       const listEl = document.getElementById("vivaranaExistingList");
       const list = (appData.physicsVivarana && Array.isArray(appData.physicsVivarana[uId])) ? appData.physicsVivarana[uId] : [];
       if (list.length === 0) {
-        listEl.innerHTML = `<div class="text-xs text-slate-400 p-3 rounded-xl bg-slate-900/80 border border-slate-800">මෙම පාඩමට තවම විවරණ පොතක් add කරලා නැහැ.</div>`;
+        listEl.innerHTML = `<div class="text-xs text-slate-400 p-3 rounded-xl bg-slate-900/80 border border-slate-800">No Vivarana books added for this unit yet.</div>`;
       } else {
         listEl.innerHTML = list.map((vb) => `
           <div class="p-3 rounded-xl bg-slate-900/90 border border-purple-500/30 flex items-center justify-between gap-2.5">
@@ -4486,7 +5166,7 @@
       if (!cls || !unit) return;
       vivaranaModalState = { classId, unitId };
       document.getElementById("vivaranaModalSubtitle").textContent =
-        `${unit.num} — ${unit.en} (සෑම Physics වර්ෂයකම මෙම පාඩම උඩින් ඔටෝම පෙන්වනවා)`;
+        `${unit.num} — ${unit.en} (Automatically shown above this unit across all Physics batches)`;
       document.getElementById("vivaranaTitleInput").value = "";
       document.getElementById("vivaranaUrlInput").value = "";
       document.getElementById("vivaranaUploadText").textContent = "Upload PDF";
@@ -4518,7 +5198,7 @@
       pushCloudData();
       renderVivaranaModalList();
       render();
-      showToast("විවරණ පොත ඉවත් කළා.", "info");
+      showToast("Vivarana book removed.", "info");
     });
 
     document.getElementById("vivaranaFileInput").addEventListener("change", async () => {
@@ -4535,7 +5215,7 @@
         if (!document.getElementById("vivaranaTitleInput").value.trim()) {
           document.getElementById("vivaranaTitleInput").value = res.fileName.replace(/\.pdf$/i, "");
         }
-        showToast("විවරණ PDF එක Google Drive වෙත upload වුණා!", "success");
+        showToast("Vivarana PDF uploaded to Google Drive!", "success");
       } else {
         showToast("Upload failed: " + res.reason, "error");
       }
@@ -4560,7 +5240,7 @@
       pushCloudData();
       renderVivaranaModalList();
       render();
-      showToast("විවරණ පොත සෑම Physics වර්ෂයකම live එක් වුණා!", "success");
+      showToast("Vivarana book published across all Physics batches!", "success");
     });
 
     // =========================================================================
