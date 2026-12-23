@@ -397,6 +397,38 @@
     </div>
   </div>
 
+  <!-- WHATSAPP COMMUNITY POPUP MODAL -->
+  <div id="whatsappGroupPopupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="relative glass-panel w-full max-w-sm rounded-2xl p-6 shadow-2xl border border-emerald-400/45 view-enter text-center bg-gradient-to-b from-slate-900/95 via-slate-900/95 to-emerald-950/40">
+      <button id="closeWaPopupBtn" type="button" aria-label="Close"
+        class="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700/80 transition cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-[#25D366]/20 border border-[#25D366]/50 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <svg class="w-8 h-8 text-[#25D366]" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.536.73 4.902 1.99 6.9L3.5 29l6.266-1.456a12.94 12.94 0 0 0 6.238 1.602C23.176 29.146 29 23.314 29 16.142 29 8.97 23.176 3 16.004 3zm0 23.794a10.74 10.74 0 0 1-5.48-1.498l-.394-.234-3.718.864.888-3.624-.256-.41a10.736 10.736 0 0 1-1.652-5.75c0-5.934 4.828-10.762 10.762-10.762 5.934 0 10.762 4.828 10.762 10.762 0 5.934-4.828 10.652-10.912 10.652zm5.902-8.012c-.324-.162-1.916-.946-2.212-1.054-.298-.108-.514-.162-.73.162-.216.324-.838 1.054-1.028 1.27-.19.216-.378.244-.702.082-.324-.162-1.368-.504-2.606-1.608-.964-.86-1.614-1.922-1.804-2.246-.19-.324-.02-.5.142-.662.146-.146.324-.378.486-.568.162-.19.216-.324.324-.54.108-.216.054-.406-.028-.568-.082-.162-.73-1.758-1-2.408-.264-.632-.532-.546-.73-.556l-.622-.01c-.216 0-.568.082-.866.406-.298.324-1.136 1.11-1.136 2.706 0 1.596 1.162 3.138 1.324 3.354.162.216 2.288 3.494 5.542 4.898.774.334 1.378.534 1.85.684.778.246 1.486.212 2.046.128.624-.094 1.916-.784 2.186-1.54.27-.758.27-1.406.19-1.54-.082-.136-.298-.216-.622-.378z"/>
+        </svg>
+      </div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 mb-3">
+        ✨ Mind Spark Official Updates ✨
+      </div>
+
+      <p class="text-sm font-semibold text-slate-100 leading-relaxed mb-5 px-1">
+        🔔 අපගේ අලුත්ම යාවත්කාලීන කිරීම් පිලිබදව දැනුවත්වීම සදහා කරුණාකර පහත Button එක හරහා අපේ වට්සැප් සමූහය සමග සම්බන්ධ වන්න. 🚀
+      </p>
+
+      <a id="waPopupJoinBtn" href="https://chat.whatsapp.com/KpWj0UvqTtFKmNOnpVGZo7?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2.5 w-full px-5 py-3 rounded-xl text-sm font-extrabold bg-gradient-to-r from-[#25D366] to-emerald-500 hover:from-[#22c55e] hover:to-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 transition">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16.004 3C8.832 3 3 8.832 3 16.004c0 2.536.73 4.902 1.99 6.9L3.5 29l6.266-1.456a12.94 12.94 0 0 0 6.238 1.602C23.176 29.146 29 23.314 29 16.142 29 8.97 23.176 3 16.004 3zm0 23.794a10.74 10.74 0 0 1-5.48-1.498l-.394-.234-3.718.864.888-3.624-.256-.41a10.736 10.736 0 0 1-1.652-5.75c0-5.934 4.828-10.762 10.762-10.762 5.934 0 10.762 4.828 10.762 10.762 0 5.934-4.828 10.652-10.912 10.652zm5.902-8.012c-.324-.162-1.916-.946-2.212-1.054-.298-.108-.514-.162-.73.162-.216.324-.838 1.054-1.028 1.27-.19.216-.378.244-.702.082-.324-.162-1.368-.504-2.606-1.608-.964-.86-1.614-1.922-1.804-2.246-.19-.324-.02-.5.142-.662.146-.146.324-.378.486-.568.162-.19.216-.324.324-.54.108-.216.054-.406-.028-.568-.082-.162-.73-1.758-1-2.408-.264-.632-.532-.546-.73-.556l-.622-.01c-.216 0-.568.082-.866.406-.298.324-1.136 1.11-1.136 2.706 0 1.596 1.162 3.138 1.324 3.354.162.216 2.288 3.494 5.542 4.898.774.334 1.378.534 1.85.684.778.246 1.486.212 2.046.128.624-.094 1.916-.784 2.186-1.54.27-.758.27-1.406.19-1.54-.082-.136-.298-.216-.622-.378z"/>
+        </svg>
+        <span>Join WhatsApp Group</span>
+      </a>
+    </div>
+  </div>
+
   <!-- ADMIN LOGIN MODAL -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
     <div class="glass-panel w-full max-w-md rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-700/80 view-enter">
@@ -3778,39 +3810,122 @@
             </div>
           ` : `
             <div class="space-y-4">
-              ${items.map((item, idx) => `
-                <div class="glass-panel rounded-2xl p-5 border border-slate-700/80 hover:border-sky-400/50 transition">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-400/30">
-                      Paper ${String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span class="text-[11px] text-slate-400">${escapeHtml(med.label)}</span>
-                  </div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-white mb-1">${escapeHtml(item.title)}</h3>
-                  ${item.note ? `<p class="text-xs text-slate-400 mb-4">${escapeHtml(item.note)}</p>` : `<div class="mb-4"></div>`}
+              ${items.map((item, idx) => {
+                const isMainPaper = cat.id === "main_paper";
+                if (isMainPaper) {
+                  const mcqPaper = item.mcqPaperUrl || item.telegramUrl || "";
+                  const mcqMarking = item.mcqMarkingUrl || item.markingSchemeUrl || "";
+                  const mcqDisc = item.mcqDiscussionUrl || item.youtubeUrl || "";
+                  const essayPaper = item.essayPaperUrl || "";
+                  const essayMarking = item.essayMarkingUrl || "";
+                  const essayDisc = item.essayDiscussionUrl || "";
+                  const hasMcq = Boolean(mcqPaper || mcqMarking || mcqDisc);
+                  const hasEssay = Boolean(essayPaper || essayMarking || essayDisc);
+                  return `
+                    <div class="glass-panel rounded-2xl p-5 border border-slate-700/80 hover:border-sky-400/50 transition space-y-4">
+                      <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                            Main Paper ${String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <span class="text-[11px] text-slate-400">${escapeHtml(med.label)}</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">${escapeHtml(item.title)}</h3>
+                        ${item.note ? `<p class="text-xs text-slate-400 mt-1">${escapeHtml(item.note)}</p>` : ""}
+                      </div>
 
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <a href="${escapeHtml(item.telegramUrl)}" target="_blank" rel="noopener noreferrer"
-                      class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white shadow-lg shadow-sky-500/25 transition keep-white w-full sm:w-auto">
-                      ${TELEGRAM_ICON_SVG}
-                      <span>View &amp; Download Paper via Telegram</span>
-                    </a>
-                    ${item.markingSchemeUrl ? `
-                      <a href="${escapeHtml(item.markingSchemeUrl)}" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/25 transition keep-white w-full sm:w-auto">
+                      ${hasMcq ? `
+                        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-sky-500/25 space-y-2.5">
+                          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">MCQ Section</div>
+                          <div class="flex flex-wrap items-center gap-2">
+                            ${mcqPaper ? `
+                              <a href="${escapeHtml(mcqPaper)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white shadow-md shadow-sky-500/20 transition keep-white w-full sm:w-auto">
+                                ${TELEGRAM_ICON_SVG}
+                                <span>View &amp; Download MCQ Paper via Telegram</span>
+                              </a>
+                            ` : ""}
+                            ${mcqMarking ? `
+                              <a href="${escapeHtml(mcqMarking)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-500/20 transition keep-white w-full sm:w-auto">
+                                ${TELEGRAM_ICON_SVG}
+                                <span>View &amp; Download MCQ Marking Scheme via Telegram</span>
+                              </a>
+                            ` : ""}
+                            ${mcqDisc ? `
+                              <a href="${escapeHtml(mcqDisc)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600/90 hover:bg-rose-500 text-white transition keep-white w-full sm:w-auto">
+                                ▶ Watch MCQ Discussion
+                              </a>
+                            ` : ""}
+                          </div>
+                        </div>
+                      ` : ""}
+
+                      ${hasEssay ? `
+                        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-violet-500/25 space-y-2.5">
+                          <div class="text-[11px] font-extrabold uppercase tracking-wider text-violet-300">Essay Section</div>
+                          <div class="flex flex-wrap items-center gap-2">
+                            ${essayPaper ? `
+                              <a href="${escapeHtml(essayPaper)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white shadow-md shadow-sky-500/20 transition keep-white w-full sm:w-auto">
+                                ${TELEGRAM_ICON_SVG}
+                                <span>View &amp; Download Essay Paper via Telegram</span>
+                              </a>
+                            ` : ""}
+                            ${essayMarking ? `
+                              <a href="${escapeHtml(essayMarking)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-500/20 transition keep-white w-full sm:w-auto">
+                                ${TELEGRAM_ICON_SVG}
+                                <span>View &amp; Download Essay Marking Scheme via Telegram</span>
+                              </a>
+                            ` : ""}
+                            ${essayDisc ? `
+                              <a href="${escapeHtml(essayDisc)}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600/90 hover:bg-rose-500 text-white transition keep-white w-full sm:w-auto">
+                                ▶ Watch Essay Discussion
+                              </a>
+                            ` : ""}
+                          </div>
+                        </div>
+                      ` : ""}
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="glass-panel rounded-2xl p-5 border border-slate-700/80 hover:border-sky-400/50 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                        Paper ${String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span class="text-[11px] text-slate-400">${escapeHtml(med.label)}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white mb-1">${escapeHtml(item.title)}</h3>
+                    ${item.note ? `<p class="text-xs text-slate-400 mb-4">${escapeHtml(item.note)}</p>` : `<div class="mb-4"></div>`}
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <a href="${escapeHtml(item.telegramUrl)}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white shadow-lg shadow-sky-500/25 transition keep-white w-full sm:w-auto">
                         ${TELEGRAM_ICON_SVG}
-                        <span>View &amp; Download Marking Scheme via Telegram</span>
+                        <span>View &amp; Download Paper via Telegram</span>
                       </a>
-                    ` : ""}
-                    ${item.youtubeUrl ? `
-                      <a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-rose-600/90 hover:bg-rose-500 text-white transition keep-white w-full sm:w-auto">
-                        ▶ Watch Discussion
-                      </a>
-                    ` : ""}
+                      ${item.markingSchemeUrl ? `
+                        <a href="${escapeHtml(item.markingSchemeUrl)}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/25 transition keep-white w-full sm:w-auto">
+                          ${TELEGRAM_ICON_SVG}
+                          <span>View &amp; Download Marking Scheme via Telegram</span>
+                        </a>
+                      ` : ""}
+                      ${item.youtubeUrl ? `
+                        <a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold bg-rose-600/90 hover:bg-rose-500 text-white transition keep-white w-full sm:w-auto">
+                          ▶ Watch Discussion
+                        </a>
+                      ` : ""}
+                    </div>
                   </div>
-                </div>
-              `).join("")}
+                `;
+              }).join("")}
             </div>
           `}
         </section>
@@ -3897,7 +4012,7 @@
           </div>
 
           <!-- Step 3: Add / Edit Paper Form -->
-          <form id="paperItemForm" data-class-id="${cls.id}" data-category-id="${escapeHtml(activeCat.id)}" data-medium-id="${activeMed.id}"
+          <form id="paperItemForm" data-class-id="${cls.id}" data-category-id="${escapeHtml(activeCat.id)}" data-medium-id="${activeMed.id}" data-is-main="${activeCat.id === 'main_paper' ? '1' : '0'}"
             class="glass-panel rounded-2xl p-5 sm:p-6 border border-sky-500/35 space-y-4 mb-6">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold text-sky-300">
@@ -3906,42 +4021,108 @@
               ${editingItem ? `<button type="button" data-action="cancelEditPaper" class="text-xs font-bold text-slate-400 hover:text-white">Cancel Edit</button>` : ""}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${activeCat.id === "main_paper" ? `
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Paper Title *</label>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Main Paper Title *</label>
                 <input id="paperTitleInput" type="text" required value="${editingItem ? escapeHtml(editingItem.title) : ""}"
-                  placeholder="e.g. Full Paper 01 — MCQ & Essay"
+                  placeholder="e.g. Main Paper 01"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
               </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Telegram Link * (https://t.me/...)</label>
-                <input id="paperTelegramInput" type="text" required value="${editingItem ? escapeHtml(editingItem.telegramUrl) : ""}"
-                  placeholder="https://t.me/..."
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
-              </div>
-            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="block text-xs font-bold text-emerald-300 mb-1">Marking Scheme Telegram Link (Optional)</label>
-                <input id="paperMarkingSchemeInput" type="text" value="${editingItem ? escapeHtml(editingItem.markingSchemeUrl || "") : ""}"
-                  placeholder="https://t.me/... (optional)"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+              <!-- MCQ Section Inputs -->
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-sky-500/30 space-y-3">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-sky-300">MCQ Section Links</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">MCQ Paper (Telegram)</label>
+                    <input id="paperMcqUrlInput" type="text" value="${editingItem ? escapeHtml(editingItem.mcqPaperUrl || editingItem.telegramUrl || "") : ""}"
+                      placeholder="https://t.me/..."
+                      class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-emerald-300 mb-1">MCQ Marking Scheme (Telegram)</label>
+                    <input id="paperMcqMarkingInput" type="text" value="${editingItem ? escapeHtml(editingItem.mcqMarkingUrl || editingItem.markingSchemeUrl || "") : ""}"
+                      placeholder="https://t.me/..."
+                      class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 outline-none text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-rose-300 mb-1">MCQ Discussion (YouTube / Link)</label>
+                    <input id="paperMcqDiscussionInput" type="text" value="${editingItem ? escapeHtml(editingItem.mcqDiscussionUrl || editingItem.youtubeUrl || "") : ""}"
+                      placeholder="https://youtu.be/..."
+                      class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-rose-400 outline-none text-xs text-white" />
+                  </div>
+                </div>
               </div>
+
+              <!-- Essay Section Inputs -->
+              <div class="p-4 rounded-xl bg-slate-900/70 border border-violet-500/30 space-y-3">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-violet-300">Essay Section Links</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Essay Paper (Telegram)</label>
+                    <input id="paperEssayUrlInput" type="text" value="${editingItem ? escapeHtml(editingItem.essayPaperUrl || "") : ""}"
+                      placeholder="https://t.me/..."
+                      class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 outline-none text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-emerald-300 mb-1">Essay Marking Scheme (Telegram)</label>
+                    <input id="paperEssayMarkingInput" type="text" value="${editingItem ? escapeHtml(editingItem.essayMarkingUrl || "") : ""}"
+                      placeholder="https://t.me/..."
+                      class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 outline-none text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-rose-300 mb-1">Essay Discussion (YouTube / Link)</label>
+                    <input id="paperEssayDiscussionInput" type="text" value="${editingItem ? escapeHtml(editingItem.essayDiscussionUrl || "") : ""}"
+                      placeholder="https://youtu.be/..."
+                      class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-rose-400 outline-none text-xs text-white" />
+                  </div>
+                </div>
+              </div>
+
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">YouTube Discussion Link (Optional)</label>
-                <input id="paperYoutubeInput" type="text" value="${editingItem ? escapeHtml(editingItem.youtubeUrl || "") : ""}"
-                  placeholder="https://youtu.be/... (optional)"
+                <label class="block text-xs font-bold text-slate-300 mb-1">Short Note (Optional)</label>
+                <input id="paperNoteInput" type="text" value="${editingItem ? escapeHtml(editingItem.note || "") : ""}"
+                  placeholder="e.g. MCQ + Essay Papers, Marking Schemes & Discussions"
                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
               </div>
-            </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Paper Title *</label>
+                  <input id="paperTitleInput" type="text" required value="${editingItem ? escapeHtml(editingItem.title) : ""}"
+                    placeholder="e.g. Full Paper 01 — MCQ & Essay"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Telegram Link * (https://t.me/...)</label>
+                  <input id="paperTelegramInput" type="text" required value="${editingItem ? escapeHtml(editingItem.telegramUrl || "") : ""}"
+                    placeholder="https://t.me/..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                </div>
+              </div>
 
-            <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Short Note (Optional)</label>
-              <input id="paperNoteInput" type="text" value="${editingItem ? escapeHtml(editingItem.note || "") : ""}"
-                placeholder="e.g. MCQ + Structured Essay + Marking Scheme"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
-            </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-emerald-300 mb-1">Marking Scheme Telegram Link (Optional)</label>
+                  <input id="paperMarkingSchemeInput" type="text" value="${editingItem ? escapeHtml(editingItem.markingSchemeUrl || "") : ""}"
+                    placeholder="https://t.me/... (optional)"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">YouTube Discussion Link (Optional)</label>
+                  <input id="paperYoutubeInput" type="text" value="${editingItem ? escapeHtml(editingItem.youtubeUrl || "") : ""}"
+                    placeholder="https://youtu.be/... (optional)"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Short Note (Optional)</label>
+                <input id="paperNoteInput" type="text" value="${editingItem ? escapeHtml(editingItem.note || "") : ""}"
+                  placeholder="e.g. MCQ + Structured Essay + Marking Scheme"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none text-sm text-white" />
+              </div>
+            `}
 
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-[#229ED9] hover:bg-[#1b8cc2] text-white shadow-lg shadow-sky-500/20 transition keep-white">
@@ -3960,33 +4141,47 @@
               <div class="glass-panel rounded-2xl p-6 border border-dashed border-slate-700 text-center text-xs text-slate-400">
                 No papers uploaded for this medium yet. Use the form above to add the first paper.
               </div>
-            ` : items.map((item, idx) => `
-              <div class="glass-panel rounded-2xl p-4 border border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-sky-400 mb-0.5">Paper ${String(idx + 1).padStart(2, "0")}</div>
-                  <div class="text-sm font-extrabold text-white truncate">${escapeHtml(item.title)}</div>
-                  ${item.note ? `<div class="text-xs text-slate-400 mt-0.5">${escapeHtml(item.note)}</div>` : ""}
-                  <div class="flex flex-wrap items-center gap-2 mt-2">
-                    <a href="${escapeHtml(item.telegramUrl)}" target="_blank" rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white keep-white">
-                      ${TELEGRAM_ICON_SVG}
-                      <span>View &amp; Download Paper via Telegram</span>
-                    </a>
-                    ${item.markingSchemeUrl ? `
-                      <a href="${escapeHtml(item.markingSchemeUrl)}" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white keep-white">
-                        ${TELEGRAM_ICON_SVG}
-                        <span>View &amp; Download Marking Scheme via Telegram</span>
-                      </a>
-                    ` : ""}
+            ` : items.map((item, idx) => {
+              const isMain = activeCat.id === "main_paper";
+              return `
+                <div class="glass-panel rounded-2xl p-4 border border-slate-700/80 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-extrabold text-sky-400 mb-0.5">${isMain ? "Main Paper" : "Paper"} ${String(idx + 1).padStart(2, "0")}</div>
+                    <div class="text-sm font-extrabold text-white truncate">${escapeHtml(item.title)}</div>
+                    ${item.note ? `<div class="text-xs text-slate-400 mt-0.5">${escapeHtml(item.note)}</div>` : ""}
+                    ${isMain ? `
+                      <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                        ${(item.mcqPaperUrl || item.telegramUrl) ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#229ED9]/20 text-sky-300 border border-sky-400/30">MCQ Paper ✓</span>` : ""}
+                        ${(item.mcqMarkingUrl || item.markingSchemeUrl) ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">MCQ Marking ✓</span>` : ""}
+                        ${(item.mcqDiscussionUrl || item.youtubeUrl) ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">MCQ Discussion ✓</span>` : ""}
+                        ${item.essayPaperUrl ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#229ED9]/20 text-sky-300 border border-sky-400/30">Essay Paper ✓</span>` : ""}
+                        ${item.essayMarkingUrl ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Essay Marking ✓</span>` : ""}
+                        ${item.essayDiscussionUrl ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Essay Discussion ✓</span>` : ""}
+                      </div>
+                    ` : `
+                      <div class="flex flex-wrap items-center gap-2 mt-2">
+                        <a href="${escapeHtml(item.telegramUrl)}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-[#229ED9] hover:bg-[#1b8cc2] text-white keep-white">
+                          ${TELEGRAM_ICON_SVG}
+                          <span>View &amp; Download Paper via Telegram</span>
+                        </a>
+                        ${item.markingSchemeUrl ? `
+                          <a href="${escapeHtml(item.markingSchemeUrl)}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white keep-white">
+                            ${TELEGRAM_ICON_SVG}
+                            <span>View &amp; Download Marking Scheme via Telegram</span>
+                          </a>
+                        ` : ""}
+                      </div>
+                    `}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-action="editPaperItem" data-paper-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300">Edit</button>
+                    <button type="button" data-action="deletePaperItem" data-class-id="${cls.id}" data-category-id="${escapeHtml(activeCat.id)}" data-medium-id="${activeMed.id}" data-paper-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Delete</button>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-action="editPaperItem" data-paper-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300">Edit</button>
-                  <button type="button" data-action="deletePaperItem" data-class-id="${cls.id}" data-category-id="${escapeHtml(activeCat.id)}" data-medium-id="${activeMed.id}" data-paper-id="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300">Delete</button>
-                </div>
-              </div>
-            `).join("")}
+              `;
+            }).join("")}
           </div>
         </section>
       `;
@@ -4256,15 +4451,53 @@
             if (!s) return "";
             return /^https?:\/\//i.test(s) ? s : "https://" + s;
           };
+          const isMain = paperItemForm.dataset.isMain === "1";
           const title = document.getElementById("paperTitleInput").value.trim();
-          const telegramUrl = normalizeLink(document.getElementById("paperTelegramInput").value);
-          const markingSchemeUrl = normalizeLink(document.getElementById("paperMarkingSchemeInput").value);
           const note = document.getElementById("paperNoteInput").value.trim();
-          const youtubeUrl = normalizeLink(document.getElementById("paperYoutubeInput").value);
-          if (!title || !telegramUrl) {
-            showToast("Please enter both Paper Title and Telegram Link.", "error");
-            return;
+          let payload = { title, note };
+
+          if (isMain) {
+            const mcqPaperUrl = normalizeLink(document.getElementById("paperMcqUrlInput").value);
+            const mcqMarkingUrl = normalizeLink(document.getElementById("paperMcqMarkingInput").value);
+            const mcqDiscussionUrl = normalizeLink(document.getElementById("paperMcqDiscussionInput").value);
+            const essayPaperUrl = normalizeLink(document.getElementById("paperEssayUrlInput").value);
+            const essayMarkingUrl = normalizeLink(document.getElementById("paperEssayMarkingInput").value);
+            const essayDiscussionUrl = normalizeLink(document.getElementById("paperEssayDiscussionInput").value);
+            if (!title) {
+              showToast("Please enter a Main Paper Title.", "error");
+              return;
+            }
+            if (!mcqPaperUrl && !mcqMarkingUrl && !mcqDiscussionUrl && !essayPaperUrl && !essayMarkingUrl && !essayDiscussionUrl) {
+              showToast("Please enter at least one MCQ or Essay link.", "error");
+              return;
+            }
+            payload = {
+              title,
+              note,
+              mcqPaperUrl,
+              mcqMarkingUrl,
+              mcqDiscussionUrl,
+              essayPaperUrl,
+              essayMarkingUrl,
+              essayDiscussionUrl
+            };
+          } else {
+            const telegramUrl = normalizeLink(document.getElementById("paperTelegramInput").value);
+            const markingSchemeUrl = normalizeLink(document.getElementById("paperMarkingSchemeInput").value);
+            const youtubeUrl = normalizeLink(document.getElementById("paperYoutubeInput").value);
+            if (!title || !telegramUrl) {
+              showToast("Please enter both Paper Title and Telegram Link.", "error");
+              return;
+            }
+            payload = {
+              title,
+              telegramUrl,
+              markingSchemeUrl,
+              note,
+              youtubeUrl
+            };
           }
+
           const rec = ensurePaperClassRecord(cls);
           const key = `${catId}__${medId}`;
           if (!Array.isArray(rec.items[key])) rec.items[key] = [];
@@ -4274,11 +4507,7 @@
             if (idx !== -1) {
               rec.items[key][idx] = {
                 ...rec.items[key][idx],
-                title,
-                telegramUrl,
-                markingSchemeUrl,
-                note,
-                youtubeUrl
+                ...payload
               };
             }
             route.editingPaperId = null;
@@ -4286,11 +4515,7 @@
           } else {
             rec.items[key].push({
               id: "paper_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-              title,
-              telegramUrl,
-              markingSchemeUrl,
-              note,
-              youtubeUrl,
+              ...payload,
               createdAt: Date.now()
             });
             try {
@@ -5103,6 +5328,38 @@
     });
 
     // Welcome Popup Close
+    // WhatsApp Community Popup Modal (auto-opens on site load, dismissible via X or backdrop)
+    function openWhatsAppGroupPopup() {
+      if (isAdminLoggedIn) return;
+      try {
+        if (sessionStorage.getItem("mind_spark_wa_popup_closed") === "1") return;
+      } catch (e) {}
+      const modal = document.getElementById("whatsappGroupPopupModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeWhatsAppGroupPopup() {
+      const modal = document.getElementById("whatsappGroupPopupModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      try { sessionStorage.setItem("mind_spark_wa_popup_closed", "1"); } catch (e) {}
+    }
+
+    const closeWaBtn = document.getElementById("closeWaPopupBtn");
+    if (closeWaBtn) closeWaBtn.addEventListener("click", closeWhatsAppGroupPopup);
+    const waJoinBtn = document.getElementById("waPopupJoinBtn");
+    if (waJoinBtn) waJoinBtn.addEventListener("click", closeWhatsAppGroupPopup);
+    const waModalEl = document.getElementById("whatsappGroupPopupModal");
+    if (waModalEl) {
+      waModalEl.addEventListener("click", (e) => {
+        if (e.target === waModalEl) closeWhatsAppGroupPopup();
+      });
+    }
+    setTimeout(openWhatsAppGroupPopup, 450);
+
     document.getElementById("closeWelcomePopupBtn").addEventListener("click", closeWelcomePopup);
     document.getElementById("welcomePopupModal").addEventListener("click", (e) => {
       if (e.target.id === "welcomePopupModal") closeWelcomePopup();
